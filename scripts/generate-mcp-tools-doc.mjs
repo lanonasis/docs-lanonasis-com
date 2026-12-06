@@ -437,7 +437,10 @@ function main() {
         console.error('   Regenerate from a mounted monorepo source or refresh docs/.validator-allowlists/mcp-tools-registry.json.');
         process.exit(1);
       }
-      console.log(`✅ MCP tools doc headings verified against snapshot (${snapshotTools.length} tools).`);
+      console.warn(`⚠️  MCP registry source not found at ${MCP_SRC}.`);
+      console.warn('   Only the tool NAMES were checked, against the committed snapshot. Descriptions and parameters were NOT compared with mcp-core.');
+      console.warn('   Set MCP_REGISTRY_PATH (or check out mcp-core beside this repo) for a real parity check.');
+      console.log(`✅ MCP tools doc headings verified against snapshot (${snapshotTools.length} tools) — source parity NOT checked.`);
       return;
     }
     console.error(`❌ MCP source not found at ${MCP_SRC}`);
