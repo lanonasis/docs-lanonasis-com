@@ -33,7 +33,18 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..');
 const MONOREPO_ROOT = join(__dirname, '..', '..', '..');
-const MCP_SRC = process.env.MCP_REGISTRY_PATH || join(MONOREPO_ROOT, 'apps/mcp-core/src/index.ts');
+// Resolve the registry the same way scripts/validate-mcp-tools.mjs does, so the
+// validator and the generator can never disagree about which source is live:
+// MCP_REGISTRY_PATH, then the monorepo layout, then a sibling mcp-core checkout.
+const DEFAULT_MCP_SRC = join(MONOREPO_ROOT, 'apps/mcp-core/src/index.ts');
+const MCP_SRC =
+  process.env.MCP_REGISTRY_PATH ||
+  [
+    DEFAULT_MCP_SRC,
+    join(REPO_ROOT, 'apps/mcp-core/src/index.ts'),
+    join(REPO_ROOT, '..', 'mcp-core/src/index.ts'),
+  ].find(existsSync) ||
+  DEFAULT_MCP_SRC;
 const SNAPSHOT = join(REPO_ROOT, 'docs/.validator-allowlists/mcp-tools-registry.json');
 const TOOLS_DOC = join(__dirname, '..', 'docs/mcp/tools.md');
 const CHECK_MODE = process.argv.includes('--check');
