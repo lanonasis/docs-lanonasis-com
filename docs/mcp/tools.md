@@ -12,7 +12,7 @@ description: Complete reference for all MCP tools registered in the LanOnasis MC
 ## MCP Tools Reference
 
 Complete reference for all 40 MCP tools registered in the
-LanOnasis MCP server. Tool names, descriptions, and parameter shapes are
+LanOnasis MCP server. Tool names, descriptions, required fields, and parameter shapes are
 extracted directly from the source registry at build time.
 
 ## Discovery
@@ -25,23 +25,23 @@ extracted directly from the source registry at build time.
 
 ### create_memory
 
-Create a new memory with vector embedding.
+Create a new memory with vector embedding. Required: title, content, and type. type must be one of context, project, knowledge, reference, personal, or workflow.
 
 **Annotations**: `toolAnnotations.create_memory` (read/write/destructive hints from the source registry).
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `title` | string |
-| `content` | string |
-| `type` | string |
-| `tags` | string |
-| `metadata` | object |
-| `topic_id` | string |
-| `continuity_key` | string |
-| `idempotency_key` | string |
-| `write_intent` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `title` | string | Yes | — | Title of the memory (max 500 characters). Should be concise and descriptive. |
+| `content` | string | Yes | — | Content of the memory. Supports plain text, markdown, and code. Will be automatically chunked and vectorized. |
+| `type` | string | Yes | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Type of memory: context (conversation), project (project-specific), knowledge (general info), reference (docs), personal (notes), workflow (processes) |
+| `tags` | array | No | — | Tags for organizing and searching memories. Use lowercase, hyphenated tags (e.g., "api-design", "security") |
+| `metadata` | object | No | — | Additional metadata like project_id, priority, source, custom fields, etc. |
+| `topic_id` | string | No | — | Optional topic id for memory grouping. |
+| `continuity_key` | string | No | — | Optional stable key used to append related writes into an existing in-progress memory. |
+| `idempotency_key` | string | No | — | Optional dedupe key. If repeated, existing memory is returned instead of creating a duplicate. |
+| `write_intent` | string | No | `new`, `continue`, `auto` | Write routing strategy: new forces create, continue prefers update by continuity key, auto tries continuity when available. |
 
 ### create_memory_chunked
 
@@ -49,17 +49,17 @@ Create chunked memories for very large content while preserving ownership and me
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `title` | string |
-| `content` | string |
-| `type` | string |
-| `tags` | string |
-| `metadata` | object |
-| `topic_id` | string |
-| `chunk_max_chars` | number |
-| `chunk_overlap_chars` | number |
-| `max_chunks` | number |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `title` | string | Yes | — | Base title for the chunked memory set |
+| `content` | string | Yes | — | Large content payload to split into chunks |
+| `type` | string | Yes | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Memory type |
+| `tags` | array | No | — | Optional tags |
+| `metadata` | object | No | — | Optional metadata |
+| `topic_id` | string | No | — | Optional topic id for grouping |
+| `chunk_max_chars` | number | No | — | Maximum characters per chunk (default: 1200) |
+| `chunk_overlap_chars` | number | No | — | Chunk overlap size in characters (default: 120) |
+| `max_chunks` | number | No | — | Maximum chunks to create (default: 24) |
 
 ### delete_memory
 
@@ -69,39 +69,41 @@ Soft-delete a memory by ID. Deleted memories can be restored by an authorized ca
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `id` | string | Yes | — | Memory UUID returned by create_memory or list_memories. Use this id field for memory-management tools. |
 
 ### get_memory
 
-Get a specific memory by ID.
+Get a specific memory by ID. Use the UUID returned by create_memory or list_memories; this parameter is named id (intelligence tools use memory_id).
 
 **Annotations**: `toolAnnotations.get_memory` (read/write/destructive hints from the source registry).
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `id` | string | Yes | — | Memory UUID returned by create_memory or list_memories. Use this id field for memory-management tools. |
 
 ### list_memories
 
-List memories with pagination and filters.
+List memories with pagination and filters. Use the returned id values with get_memory or update_memory. Optional type filter: context, project, knowledge, reference, personal, or workflow.
 
 **Annotations**: `toolAnnotations.list_memories` (read/write/destructive hints from the source registry).
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `limit` | number |
-| `offset` | number |
-| `type` | string |
-| `tags` | string |
-| `search` | string |
-| `include_deleted` | boolean |
-| `include_preview` | boolean |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `limit` | number | No | — | Maximum number of memories to return (default: 20) |
+| `offset` | number | No | — | Number of memories to skip for pagination (default: 0) |
+| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional): context, project, knowledge, reference, personal, or workflow |
+| `tags` | array | No | — | Filter by tags - returns memories with ANY of these tags (optional) |
+| `search` | string | No | — | Text search on title and content (case-insensitive pattern match) |
+| `include_deleted` | boolean | No | — | Include soft-deleted memories (default: false) |
+| `include_preview` | boolean | No | — | Add a content_preview (first 200 characters) to each row. Rows carry no full content; use get_memory for that (default: false) |
+| `sortBy` | string | No | — | Field to sort by (default: updated_at, options: created_at, updated_at, title) |
+| `sortOrder` | string | No | `asc`, `desc` | Sort direction (default: desc) |
 
 ### memory_ask_profile
 
@@ -109,10 +111,10 @@ Ask a natural-language question about a subject and get an AI-synthesised answer
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `subject_id` | string |
-| `question` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `subject_id` | string | Yes | — | Subject UUID to query |
+| `question` | string | Yes | — | Natural-language question about the subject |
 
 ### memory_bulk_delete
 
@@ -120,9 +122,9 @@ Soft-delete multiple active memories in a single idempotent operation.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `ids` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `ids` | array | Yes | — | Memory IDs to delete |
 
 ### memory_get_profile
 
@@ -130,9 +132,9 @@ Retrieve the living memory profile for a subject — includes profile summary, s
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `subject_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `subject_id` | string | Yes | — | Subject UUID whose profile to retrieve |
 
 ### memory_get_profile_history
 
@@ -140,10 +142,10 @@ Retrieve the version history of a subject's living memory profile (most recent f
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `subject_id` | string |
-| `limit` | number |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `subject_id` | string | Yes | — | Subject UUID |
+| `limit` | number | No | — | Maximum versions to return (default 20, max 100) |
 
 ### memory_stats
 
@@ -153,91 +155,89 @@ Get memory statistics and activity summary.
 
 ### search_memories
 
-Search memories using semantic vector search.
+Search memories using semantic vector search. Required: query. Optional type filter: context, project, knowledge, reference, personal, or workflow. Use returned memory IDs with get_memory.
 
 **Annotations**: `toolAnnotations.search_memories` (read/write/destructive hints from the source registry).
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `query` | string |
-| `type` | string |
-| `threshold` | number |
-| `limit` | integer |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `query` | string | Yes | — | Search query |
+| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional): context, project, knowledge, reference, personal, or workflow |
+| `threshold` | number | No | — | Similarity threshold 0-1 (default: 0.8, higher = more strict) |
+| `limit` | integer | No | — | Maximum number of results (default: 10) |
 
 ### update_memory
 
-Update an existing memory.
+Update an existing memory. Use the UUID returned by create_memory or list_memories; the identifier parameter is named id.
 
 **Annotations**: `toolAnnotations.update_memory` (read/write/destructive hints from the source registry).
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `id` | string |
-| `title` | string |
-| `content` | string |
-| `type` | string |
-| `tags` | string |
-| `metadata` | object |
-| `mode` | string |
-| `forget_history` | boolean |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `id` | string | Yes | — | Memory UUID returned by create_memory or list_memories. Use this id field for memory-management tools. |
+| `title` | string | No | — | New title (optional, max 500 characters) |
+| `content` | string | No | — | New content (optional, will regenerate embeddings if changed) |
+| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | New memory type (optional): context, project, knowledge, reference, personal, or workflow |
+| `tags` | array | No | — | New tags array (optional, replaces existing tags) |
+| `metadata` | object | No | — | New metadata (optional, merged with existing metadata) |
 
 ## Intelligence Tools
 
 ### intelligence_analyze_patterns
 
-Analyze memory usage patterns and produce operational recommendations.
+Analyze memory usage patterns and produce operational recommendations for the authenticated user. Do not pass user_id.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `time_range_days` | number |
-| `include_insights` | boolean |
-| `response_format` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `time_range_days` | number | No | — | Time range in days (default: 30) |
+| `include_insights` | boolean | No | — | Include generated pattern insights (default: true) |
+| `response_format` | string | No | `json`, `markdown` | Response format (default: json) |
 
 ### intelligence_detect_duplicates
 
-Detect potentially duplicate memories using embeddings/text similarity.
+Detect potentially duplicate memories using embeddings/text similarity within the authenticated user scope. Do not pass user_id.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `similarity_threshold` | number |
-| `limit` | number |
-| `max_scan` | number |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `similarity_threshold` | number | No | — | Similarity threshold (default: 0.85) |
+| `limit` | number | No | — | Maximum duplicate groups to return (default: 20) |
+| `max_scan` | number | No | — | Maximum memory rows to analyze (default: 300) |
 
 ### intelligence_extract_insights
 
-Extract themes, gaps, actions, and summary insights from memories.
+Extract themes, gaps, actions, and summary insights from the authenticated user memory scope. Do not pass user_id.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `memory_ids` | string |
-| `topic` | string |
-| `time_range_days` | number |
-| `insight_types` | string |
-| `detail_level` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `memory_ids` | array | No | — | Optional specific memory ids to analyze |
+| `topic` | string | No | — | Optional topic filter for memory selection |
+| `time_range_days` | number | No | — | Time range to analyze when memory_ids are omitted (default: 30) |
+| `insight_types` | array | No | — | Insight categories to include |
+| `detail_level` | string | No | `brief`, `detailed`, `comprehensive` | Requested insight detail level |
 
 ### intelligence_find_related
 
-Find semantically related memories by memory_id or free-text query.
+Find semantically related memories. Provide at least one of memory_id or query; memory_id is the UUID returned by create_memory or list_memories. Uses the authenticated user scope; do not pass user_id.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `memory_id` | string |
-| `query` | string |
-| `limit` | number |
-| `similarity_threshold` | number |
-| `exclude_ids` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `memory_id` | string | No | — | Optional source memory UUID returned by create_memory or list_memories; use memory_id here (core memory tools use id). |
+| `query` | string | No | — | Optional free-text query |
+| `limit` | number | No | — | Maximum related memories to return (default: 5) |
+| `similarity_threshold` | number | No | — | Similarity threshold (default: 0.7) |
+| `exclude_ids` | array | No | — | Optional memory ids to exclude |
 
 ### intelligence_flush_queue
 
@@ -245,9 +245,9 @@ Force-immediate reasoning for a subject (bypass cron threshold).
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `subject_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `subject_id` | string | Yes | — | Subject UUID to force-reason |
 
 ### intelligence_get_job_status
 
@@ -255,13 +255,13 @@ Get the status of an async reasoning job by ID.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `job_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `job_id` | string | Yes | — | Reasoning job ID from memory_inference_jobs |
 
 ### intelligence_health_check
 
-Run a memory intelligence health check (content quality, tags, embeddings, usage).
+Run a memory intelligence health check (content quality, tags, embeddings, usage) for the authenticated user. Do not pass user_id; scope is derived from the active API key.
 
 **Parameters**: none.
 
@@ -271,25 +271,25 @@ List pre-reasoned inferred conclusions for a subject from the async inference qu
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `subject_id` | string |
-| `limit` | number |
-| `include_superseded` | boolean |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `subject_id` | string | Yes | — | Subject UUID whose conclusions to retrieve |
+| `limit` | number | No | — | Maximum conclusions to return (default: 20) |
+| `include_superseded` | boolean | No | — | Include superseded conclusions (default: false) |
 
 ### intelligence_suggest_tags
 
-Suggest tags using user vocabulary and content heuristics.
+Suggest tags using user vocabulary and content heuristics. Provide either memory_id or content; title is optional with content. Uses the authenticated user scope; do not pass user_id.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `memory_id` | string |
-| `content` | string |
-| `title` | string |
-| `existing_tags` | string |
-| `max_suggestions` | number |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `memory_id` | string | No | — | Optional source memory UUID returned by create_memory or list_memories; use memory_id here (core memory tools use id). |
+| `content` | string | No | — | Optional raw content when memory_id is not provided |
+| `title` | string | No | — | Optional title when content is provided directly |
+| `existing_tags` | array | No | — | Existing tags to exclude from suggestions |
+| `max_suggestions` | number | No | — | Maximum suggestions to return (default: 5) |
 
 ## Behavior Tools
 
@@ -299,25 +299,25 @@ Recall similar workflow patterns for the current task context.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `context` | string |
-| `limit` | number |
-| `similarity_threshold` | number |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `context` | object | Yes | — | The task to find matching patterns for |
+| `limit` | number | No | — | Maximum patterns to return (default: 5) |
+| `similarity_threshold` | number | No | — | Similarity threshold (default: 0.7) |
 
 ### behavior_record
 
-Record a successful behavior/workflow pattern for future recall.
+Record a successful behavior/workflow pattern for future recall. Required: trigger (at least 10 characters), context, actions, and final_outcome.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `trigger` | string |
-| `context` | string |
-| `actions` | string |
-| `final_outcome` | string |
-| `confidence` | number |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `trigger` | string | Yes | — | Task trigger description (min 10 chars) |
+| `context` | object | Yes | — | Where the workflow ran |
+| `actions` | array | Yes | — | Ordered steps taken, each with the tool used and its outcome |
+| `final_outcome` | string | Yes | `success`, `partial`, `failed` | Overall result of the workflow |
+| `confidence` | number | No | — | Confidence that this pattern is worth reusing, 0-1 (optional) |
 
 ### behavior_suggest
 
@@ -325,10 +325,10 @@ Suggest next actions based on recalled behavior patterns.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `current_state` | string |
-| `max_suggestions` | number |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `current_state` | object | Yes | — | Progress on the current task |
+| `max_suggestions` | number | No | — | Maximum suggestions to return (default: 3) |
 
 ## API Key Tools
 
@@ -340,15 +340,15 @@ Create a new API key.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `name` | string |
-| `description` | string |
-| `access_level` | string |
-| `key_context` | string |
-| `scopes` | string |
-| `expires_in_days` | number |
-| `project_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `name` | string | Yes | — | API key name |
+| `description` | string | No | — | Detailed description of what this API key is for (optional) |
+| `access_level` | string | No | `public`, `authenticated`, `team`, `admin`, `enterprise` | Access level scope (default: authenticated) |
+| `key_context` | string | No | `personal`, `team`, `enterprise` | — |
+| `scopes` | array | No | — | — |
+| `expires_in_days` | number | No | — | Number of days until key expires (default: 365) |
+| `project_id` | string | No | — | Restrict API key to specific project (optional) |
 
 ### delete_api_key
 
@@ -358,9 +358,9 @@ Delete an API key.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `key_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `key_id` | string | Yes | — | API key ID to delete |
 
 ### list_api_keys
 
@@ -370,10 +370,10 @@ List API keys.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `active_only` | boolean |
-| `project_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `active_only` | boolean | No | — | If true, only return active (non-revoked, non-expired) API keys |
+| `project_id` | string | No | — | Filter API keys by project ID. Omit to see all keys. |
 
 ### revoke_api_key
 
@@ -383,9 +383,9 @@ Revoke (deactivate) an API key without deleting it.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `key_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `key_id` | string | Yes | — | API key ID to revoke |
 
 ### rotate_api_key
 
@@ -395,9 +395,9 @@ Rotate an API key.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `key_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `key_id` | string | Yes | — | API key ID to rotate |
 
 ## Platform Tools
 
@@ -409,11 +409,11 @@ Create a new project.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `name` | string |
-| `description` | string |
-| `organization_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `name` | string | Yes | — | Project name |
+| `description` | string | No | — | Project description (optional) |
+| `organization_id` | string | No | — | Organization ID (optional, defaults to current user organization) |
 
 ### get_auth_status
 
@@ -431,9 +431,9 @@ Get configuration settings.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `key` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `key` | string | No | — | Specific config key to retrieve |
 
 ### get_health_status
 
@@ -457,11 +457,11 @@ List soft-deleted memories in the authenticated memory boundary.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `limit` | number |
-| `offset` | number |
-| `type` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `limit` | number | No | — | Maximum number of deleted memories to return |
+| `offset` | number | No | — | Number of deleted memories to skip |
+| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional): context, project, knowledge, reference, personal, or workflow |
 
 ### list_projects
 
@@ -471,9 +471,9 @@ List projects.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `organization_id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `organization_id` | string | No | — | Organization ID to filter projects. Defaults to current user's organization. |
 
 ### purge_deleted_memories
 
@@ -481,12 +481,12 @@ Admin-only physical purge. Run dry_run first; confirm with the returned token wi
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `cutoff` | string |
-| `batch_size` | number |
-| `dry_run` | boolean |
-| `confirmation_token` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `cutoff` | string | Yes | — | Required ISO-8601 cutoff. Only deleted memories older than this may be purged. |
+| `batch_size` | number | Yes | — | Required batch size from 1 to 100 |
+| `dry_run` | boolean | No | — | Preview candidates before any physical deletion |
+| `confirmation_token` | string | No | — | Token returned by the matching dry run, required when dry_run is false |
 
 ### restore_memory
 
@@ -494,9 +494,9 @@ Restore a soft-deleted memory within the authenticated memory boundary.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `id` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `id` | string | Yes | — | Soft-deleted memory ID |
 
 ### search_lanonasis_docs
 
@@ -506,11 +506,11 @@ Search LanOnasis documentation for Memory as a Service (MaaS) platform.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `query` | string |
-| `section` | string |
-| `limit` | number |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `query` | string | Yes | — | Search query for documentation |
+| `section` | string | No | `all`, `api`, `guides`, `sdks` | Filter by section: api, guides, sdks, or all |
+| `limit` | number | No | — | Maximum number of results to return |
 
 ### set_config
 
@@ -520,10 +520,10 @@ Set configuration setting.
 
 **Parameters**:
 
-| Name | Type |
-|------|------|
-| `key` | string |
-| `value` | string |
+| Name | Type | Required | Allowed values | Description |
+|------|------|----------|----------------|-------------|
+| `key` | string | Yes | — | Configuration key |
+| `value` | string | Yes | — | Configuration value |
 
 ## Common Error Codes
 

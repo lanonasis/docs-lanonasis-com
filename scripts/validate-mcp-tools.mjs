@@ -40,7 +40,10 @@ const REPO_ROOT = join(__dirname, '..');
 const DEFAULT_DOC = join(REPO_ROOT, 'docs/mcp/tools.md');
 const SNAPSHOT = join(REPO_ROOT, 'docs/.validator-allowlists/mcp-tools-registry.json');
 const ALLOWLIST = join(REPO_ROOT, 'docs/.validator-allowlists/mcp-tools.json');
-const DEFAULT_MONOREPO_SRC = join(REPO_ROOT, 'apps/mcp-core/src/index.ts');
+const DEFAULT_MONOREPO_SRC = [
+  join(REPO_ROOT, 'apps/mcp-core/src/index.ts'),
+  join(REPO_ROOT, '..', 'mcp-core/src/index.ts'),
+].find(existsSync);
 
 function arg(name) {
   const i = process.argv.indexOf(name);
@@ -53,7 +56,7 @@ function extractRegistryTools(sourcePath) {
   // Reuse the balanced-extraction approach: find `const tools = [` and walk to
   // the matching `];`, then pull `name: '...'` entries at the entry indent.
   const src = readFileSync(sourcePath, 'utf8');
-  const openMatch = src.match(/^(\s*)const\s+tools(?:[^=]*)?=\s*\[/m);
+  const openMatch = src.match(/^([ \t]*)const\s+tools(?:[^=]*)?=\s*\[/m);
   if (!openMatch) throw new Error(`Could not locate MCP tool registry in ${sourcePath}`);
   const openIndent = openMatch[1];
   const bracketStart = openMatch.index + openMatch[0].lastIndexOf('[');
@@ -107,7 +110,7 @@ const envRegistry = process.env.MCP_REGISTRY_PATH;
 if (envRegistry && existsSync(envRegistry)) {
   registryNames = extractRegistryTools(envRegistry);
   registrySource = envRegistry;
-} else if (existsSync(DEFAULT_MONOREPO_SRC)) {
+} else if (DEFAULT_MONOREPO_SRC) {
   registryNames = extractRegistryTools(DEFAULT_MONOREPO_SRC);
   registrySource = DEFAULT_MONOREPO_SRC;
 } else if (existsSync(SNAPSHOT)) {

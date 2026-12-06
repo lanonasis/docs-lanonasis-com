@@ -48,7 +48,7 @@ function wrap(classBody) {
   }\n}\n`;
 }
 
-test('typed registry with single tool extracts 1 tool by correct name', () => {
+test('typed registry with single tool extracts descriptions, required fields, and enums', () => {
   const source = wrap(`    const tools: McpTool[] = [
       {
         name: 'foo_tool',
@@ -57,8 +57,10 @@ test('typed registry with single tool extracts 1 tool by correct name', () => {
         inputSchema: {
           type: 'object',
           properties: {
-            query: { type: 'string' }
-          }
+            query: { type: 'string', description: 'Required search text' },
+            type: { type: 'string', enum: ['knowledge', 'workflow'], description: 'Memory type' }
+          },
+          required: ['query']
         },
         handler: async () => {
           return null;
@@ -70,6 +72,25 @@ test('typed registry with single tool extracts 1 tool by correct name', () => {
   assert.equal(tools.length, 1, 'should parse exactly one tool');
   assert.equal(tools[0].name, 'foo_tool');
   assert.equal(tools[0].description, 'A typed registry tool');
+  assert.deepEqual(tools[0].inputProperties, [
+    { name: 'query', type: 'string', required: true, enumValues: [], description: 'Required search text' },
+    { name: 'type', type: 'string', required: false, enumValues: ['knowledge', 'workflow'], description: 'Memory type' },
+  ]);
+});
+
+test('registry parser tolerates a blank line before the declaration', () => {
+  const source = wrap(`
+    const tools = [
+      {
+        name: 'foo_tool',
+        description: 'A tool after a blank line',
+        inputSchema: { type: 'object', properties: {} },
+        handler: async () => null
+      }
+    ];`);
+
+  const tools = extractToolRegistry(source);
+  assert.deepEqual(tools.map((tool) => tool.name), ['foo_tool']);
 });
 
 test('typed registry with nested arrays, strings, and comments', () => {

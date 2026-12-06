@@ -176,7 +176,7 @@ function extractToolRegistry(source) {
   // indent, then scan forward until we find a `];` at the SAME indent. This
   // tolerates nested `];` sequences in handler bodies (e.g. an inline array
   // literal) and any reasonable indentation of the close marker.
-  const openMatch = source.match(/^(\s*)const\s+tools(?:\s*:\s*[A-Za-z_][\w<>,\s\[\]]*)?\s*=\s*\[/m);
+  const openMatch = source.match(/^([ \t]*)const\s+tools(?:\s*:\s*[A-Za-z_][\w<>,\s\[\]]*)?\s*=\s*\[/m);
   if (!openMatch) {
     throw new Error('Could not locate MCP tool registry array in ' + MCP_SRC);
   }
@@ -215,22 +215,58 @@ function extractAnnotations(entry) {
 }
 
 function extractInputProperties(entry) {
-  // Find inputSchema.properties block: `{ type: 'object', properties: { ... }, required: [...] }`
-  // Within each tool entry, the inputSchema opens at 8 spaces and properties at 10 spaces;
-  // individual property fields live at 12 spaces.
+  // Find inputSchema.properties and its top-level required list.
   const schemaMatch = entry.match(/inputSchema:\s*\{([\s\S]*?)\n\s{8}\}/);
   if (!schemaMatch) return [];
   const propsBlock = schemaMatch[1];
   const propsMatch = propsBlock.match(/properties:\s*\{([\s\S]*?)\n\s{10}\}/);
   if (!propsMatch) return [];
   const inner = propsMatch[1];
+  const requiredMatch = propsBlock.match(/^\s{10}required:\s*\[([^\]]*)\]/m);
+  const required = new Set(
+    [...(requiredMatch?.[1] || '').matchAll(/'([^']+)'/g)].map((match) => match[1]),
+  );
   const result = [];
-  // Each property entry is `<name>: { ... type: '<type>' ... }` at 12-space indent.
-  // Field names can be quoted or unquoted, and types can include unions like `'string' | 'null'`.
-  const fieldRegex = /^\s{12}([a-z_]+):\s*\{[^}]*type:\s*'([^']+)'/gm;
-  let m;
-  while ((m = fieldRegex.exec(inner)) !== null) {
-    result.push({ name: m[1], type: m[2] });
+  const fieldRegex = /^\s{12}([a-zA-Z0-9_]+):\s*\{/gm;
+  let match;
+
+  while ((match = fieldRegex.exec(inner)) !== null) {
+    const objectStart = inner.indexOf('{', match.index + match[0].indexOf(':'));
+    let depth = 0;
+    let quote = null;
+    let objectEnd = -1;
+
+    for (let i = objectStart; i < inner.length; i++) {
+      const character = inner[i];
+      if (quote) {
+        if (character === '\\') i++;
+        else if (character === quote) quote = null;
+        continue;
+      }
+      if (character === "'" || character === '"' || character === '`') {
+        quote = character;
+      } else if (character === '{') {
+        depth++;
+      } else if (character === '}' && --depth === 0) {
+        objectEnd = i;
+        break;
+      }
+    }
+
+    if (objectEnd === -1) continue;
+    const fieldObject = inner.slice(objectStart, objectEnd + 1);
+    const typeMatch = fieldObject.match(/\btype:\s*'([^']+)'/);
+    if (!typeMatch) continue;
+    const descriptionMatch = fieldObject.match(/\bdescription:\s*'((?:[^'\\]|\\.)*)'/);
+    const enumMatch = typeMatch[1] === 'string' ? fieldObject.match(/\benum:\s*\[([^\]]*)\]/) : null;
+    const enumValues = [...(enumMatch?.[1] || '').matchAll(/'([^']+)'/g)].map((value) => value[1]);
+    result.push({
+      name: match[1],
+      type: typeMatch[1],
+      required: required.has(match[1]),
+      enumValues,
+      description: descriptionMatch ? descriptionMatch[1].replace(/\\'/g, "'") : '',
+    });
   }
   return result;
 }
@@ -314,7 +350,7 @@ function renderDoc(tools) {
   // (WCAG 1.3.1 — one h1 per page).
   out += '## MCP Tools Reference\n\n';
   out += `Complete reference for all ${tools.length} MCP tools registered in the\n`;
-  out += 'LanOnasis MCP server. Tool names, descriptions, and parameter shapes are\n';
+  out += 'LanOnasis MCP server. Tool names, descriptions, required fields, and parameter shapes are\n';
   out += 'extracted directly from the source registry at build time.\n\n';
   out += '## Discovery\n\n';
   out += '- **HTTP transport**: `GET https://mcp.lanonasis.com/api/v1/tools` (auth required)\n';
@@ -331,10 +367,11 @@ function renderDoc(tools) {
       }
       if (t.inputProperties.length > 0) {
         out += '**Parameters**:\n\n';
-        out += '| Name | Type |\n';
-        out += '|------|------|\n';
+        out += '| Name | Type | Required | Allowed values | Description |\n';
+        out += '|------|------|----------|----------------|-------------|\n';
         for (const p of t.inputProperties) {
-          out += `| \`${p.name}\` | ${p.type} |\n`;
+          const allowedValues = p.enumValues.length ? p.enumValues.map((value) => `\`${value}\``).join(', ') : '—';
+          out += `| \`${p.name}\` | ${p.type} | ${p.required ? 'Yes' : 'No'} | ${escapePipe(allowedValues)} | ${escapePipe(p.description || '—')} |\n`;
         }
         out += '\n';
       } else {
