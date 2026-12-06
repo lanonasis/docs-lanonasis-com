@@ -25,7 +25,7 @@ extracted directly from the source registry at build time.
 
 ### create_memory
 
-Create a new memory with vector embedding. Required: title, content, and type. type must be one of context, project, knowledge, reference, personal, or workflow.
+Create a new memory with vector embedding.
 
 **Annotations**: `toolAnnotations.create_memory` (read/write/destructive hints from the source registry).
 
@@ -71,11 +71,11 @@ Soft-delete a memory by ID. Deleted memories can be restored by an authorized ca
 
 | Name | Type | Required | Allowed values | Description |
 |------|------|----------|----------------|-------------|
-| `id` | string | Yes | — | Memory UUID returned by create_memory or list_memories. Use this id field for memory-management tools. |
+| `id` | string | Yes | — | Memory ID |
 
 ### get_memory
 
-Get a specific memory by ID. Use the UUID returned by create_memory or list_memories; this parameter is named id (intelligence tools use memory_id).
+Get a specific memory by ID.
 
 **Annotations**: `toolAnnotations.get_memory` (read/write/destructive hints from the source registry).
 
@@ -83,11 +83,11 @@ Get a specific memory by ID. Use the UUID returned by create_memory or list_memo
 
 | Name | Type | Required | Allowed values | Description |
 |------|------|----------|----------------|-------------|
-| `id` | string | Yes | — | Memory UUID returned by create_memory or list_memories. Use this id field for memory-management tools. |
+| `id` | string | Yes | — | Memory ID |
 
 ### list_memories
 
-List memories with pagination and filters. Use the returned id values with get_memory or update_memory. Optional type filter: context, project, knowledge, reference, personal, or workflow.
+List memories with pagination and filters.
 
 **Annotations**: `toolAnnotations.list_memories` (read/write/destructive hints from the source registry).
 
@@ -97,7 +97,7 @@ List memories with pagination and filters. Use the returned id values with get_m
 |------|------|----------|----------------|-------------|
 | `limit` | number | No | — | Maximum number of memories to return (default: 20) |
 | `offset` | number | No | — | Number of memories to skip for pagination (default: 0) |
-| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional): context, project, knowledge, reference, personal, or workflow |
+| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional) |
 | `tags` | array | No | — | Filter by tags - returns memories with ANY of these tags (optional) |
 | `search` | string | No | — | Text search on title and content (case-insensitive pattern match) |
 | `include_deleted` | boolean | No | — | Include soft-deleted memories (default: false) |
@@ -155,7 +155,7 @@ Get memory statistics and activity summary.
 
 ### search_memories
 
-Search memories using semantic vector search. Required: query. Optional type filter: context, project, knowledge, reference, personal, or workflow. Use returned memory IDs with get_memory.
+Search memories using semantic vector search.
 
 **Annotations**: `toolAnnotations.search_memories` (read/write/destructive hints from the source registry).
 
@@ -164,13 +164,13 @@ Search memories using semantic vector search. Required: query. Optional type fil
 | Name | Type | Required | Allowed values | Description |
 |------|------|----------|----------------|-------------|
 | `query` | string | Yes | — | Search query |
-| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional): context, project, knowledge, reference, personal, or workflow |
+| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional) |
 | `threshold` | number | No | — | Similarity threshold 0-1 (default: 0.8, higher = more strict) |
 | `limit` | integer | No | — | Maximum number of results (default: 10) |
 
 ### update_memory
 
-Update an existing memory. Use the UUID returned by create_memory or list_memories; the identifier parameter is named id.
+Update an existing memory.
 
 **Annotations**: `toolAnnotations.update_memory` (read/write/destructive hints from the source registry).
 
@@ -178,18 +178,20 @@ Update an existing memory. Use the UUID returned by create_memory or list_memori
 
 | Name | Type | Required | Allowed values | Description |
 |------|------|----------|----------------|-------------|
-| `id` | string | Yes | — | Memory UUID returned by create_memory or list_memories. Use this id field for memory-management tools. |
+| `id` | string | Yes | — | Memory ID |
 | `title` | string | No | — | New title (optional, max 500 characters) |
 | `content` | string | No | — | New content (optional, will regenerate embeddings if changed) |
-| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | New memory type (optional): context, project, knowledge, reference, personal, or workflow |
+| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | New memory type (optional) |
 | `tags` | array | No | — | New tags array (optional, replaces existing tags) |
 | `metadata` | object | No | — | New metadata (optional, merged with existing metadata) |
+| `mode` | string | No | `replace`, `append` | replace (default) overwrites content; append adds content under the existing text and leaves the other fields as they are |
+| `forget_history` | boolean | No | — | Delete every saved version of this memory after the update, for example after removing a leaked secret. Can be sent alone. Not allowed with mode append. |
 
 ## Intelligence Tools
 
 ### intelligence_analyze_patterns
 
-Analyze memory usage patterns and produce operational recommendations for the authenticated user. Do not pass user_id.
+Analyze memory usage patterns and produce operational recommendations.
 
 **Parameters**:
 
@@ -201,7 +203,7 @@ Analyze memory usage patterns and produce operational recommendations for the au
 
 ### intelligence_detect_duplicates
 
-Detect potentially duplicate memories using embeddings/text similarity within the authenticated user scope. Do not pass user_id.
+Detect potentially duplicate memories using embeddings/text similarity.
 
 **Parameters**:
 
@@ -213,7 +215,7 @@ Detect potentially duplicate memories using embeddings/text similarity within th
 
 ### intelligence_extract_insights
 
-Extract themes, gaps, actions, and summary insights from the authenticated user memory scope. Do not pass user_id.
+Extract themes, gaps, actions, and summary insights from memories.
 
 **Parameters**:
 
@@ -227,13 +229,13 @@ Extract themes, gaps, actions, and summary insights from the authenticated user 
 
 ### intelligence_find_related
 
-Find semantically related memories. Provide at least one of memory_id or query; memory_id is the UUID returned by create_memory or list_memories. Uses the authenticated user scope; do not pass user_id.
+Find semantically related memories by memory_id or free-text query.
 
 **Parameters**:
 
 | Name | Type | Required | Allowed values | Description |
 |------|------|----------|----------------|-------------|
-| `memory_id` | string | No | — | Optional source memory UUID returned by create_memory or list_memories; use memory_id here (core memory tools use id). |
+| `memory_id` | string | No | — | Optional source memory id |
 | `query` | string | No | — | Optional free-text query |
 | `limit` | number | No | — | Maximum related memories to return (default: 5) |
 | `similarity_threshold` | number | No | — | Similarity threshold (default: 0.7) |
@@ -261,7 +263,7 @@ Get the status of an async reasoning job by ID.
 
 ### intelligence_health_check
 
-Run a memory intelligence health check (content quality, tags, embeddings, usage) for the authenticated user. Do not pass user_id; scope is derived from the active API key.
+Run a memory intelligence health check (content quality, tags, embeddings, usage).
 
 **Parameters**: none.
 
@@ -279,13 +281,13 @@ List pre-reasoned inferred conclusions for a subject from the async inference qu
 
 ### intelligence_suggest_tags
 
-Suggest tags using user vocabulary and content heuristics. Provide either memory_id or content; title is optional with content. Uses the authenticated user scope; do not pass user_id.
+Suggest tags using user vocabulary and content heuristics.
 
 **Parameters**:
 
 | Name | Type | Required | Allowed values | Description |
 |------|------|----------|----------------|-------------|
-| `memory_id` | string | No | — | Optional source memory UUID returned by create_memory or list_memories; use memory_id here (core memory tools use id). |
+| `memory_id` | string | No | — | Optional memory id to analyze |
 | `content` | string | No | — | Optional raw content when memory_id is not provided |
 | `title` | string | No | — | Optional title when content is provided directly |
 | `existing_tags` | array | No | — | Existing tags to exclude from suggestions |
@@ -307,7 +309,7 @@ Recall similar workflow patterns for the current task context.
 
 ### behavior_record
 
-Record a successful behavior/workflow pattern for future recall. Required: trigger (at least 10 characters), context, actions, and final_outcome.
+Record a successful behavior/workflow pattern for future recall.
 
 **Parameters**:
 
@@ -461,7 +463,7 @@ List soft-deleted memories in the authenticated memory boundary.
 |------|------|----------|----------------|-------------|
 | `limit` | number | No | — | Maximum number of deleted memories to return |
 | `offset` | number | No | — | Number of deleted memories to skip |
-| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional): context, project, knowledge, reference, personal, or workflow |
+| `type` | string | No | `context`, `project`, `knowledge`, `reference`, `personal`, `workflow` | Filter by memory type (optional) |
 
 ### list_projects
 
@@ -556,4 +558,4 @@ Set configuration setting.
 - [IDE Integration](./ide-integration.md) - Connect IDEs to MCP
 - [Production Server](./production-server.md) - Production deployment
 
-<!-- Generated 2026-11-26 from 40 registered tools. -->
+<!-- Generated 2026-12-06 from 40 registered tools. -->
