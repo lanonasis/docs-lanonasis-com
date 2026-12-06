@@ -439,7 +439,11 @@ function main() {
       }
       console.warn(`⚠️  MCP registry source not found at ${MCP_SRC}.`);
       console.warn('   Only the tool NAMES were checked, against the committed snapshot. Descriptions and parameters were NOT compared with mcp-core.');
-      console.warn('   Set MCP_REGISTRY_PATH (or check out mcp-core beside this repo) for a real parity check.');
+      if (process.env.MCP_REGISTRY_PATH) {
+        console.warn('   MCP_REGISTRY_PATH is set and takes precedence over a sibling or monorepo mcp-core checkout. Correct it, or unset it to use that checkout.');
+      } else {
+        console.warn('   Set MCP_REGISTRY_PATH (or check out mcp-core beside this repo) for a real parity check.');
+      }
       console.log(`✅ MCP tools doc headings verified against snapshot (${snapshotTools.length} tools) — source parity NOT checked.`);
       return;
     }
