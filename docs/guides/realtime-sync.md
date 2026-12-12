@@ -14,7 +14,6 @@ LanOnasis provides powerful real-time synchronization capabilities to keep your 
 
 ## Features
 
-- WebSocket connections
 - Conflict resolution
 - Offline support
 - Automatic retry logic

@@ -480,6 +480,6 @@ For detailed platform API coverage, see [API Overview](/api/overview)
 
 For issues and questions:
 
-- GitHub: [lanonasis/api-client](https://github.com/lanonasis/api-client)
+- GitHub: [Report an issue](https://github.com/lanonasis/lanonasis-maas/issues)
 - Discord: [Join our community](https://discord.gg/lanonasis)
 - Email: support@lanonasis.com

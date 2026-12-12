@@ -1,11 +1,14 @@
 ---
-title: PCI DSS
-sidebar_label: PCI DSS
-description: How the LanOnasis v-secure platform supports PCI DSS compliance requirements.
+title: Payment Card Data
+sidebar_label: Payment Card Data
+description: "Payment card data: current status for v-secure."
 ---
 
-## PCI DSS
+## Payment Card Data
 
-This page tracks the PCI DSS compliance surface for `v-secure`.
+This page tracks payment card data security for `v-secure`.
 
-For the current controls summary, start with [Compliance Overview](/v-secure/compliance/overview).
+No certification, attestation or audit report has been published for v-secure. If you need
+compliance documentation for a vendor review, contact compliance@lanonasis.com.
+
+For the controls v-secure is designed around, see the [Compliance Overview](/v-secure/compliance/overview).

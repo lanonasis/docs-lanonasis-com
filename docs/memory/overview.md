@@ -4,7 +4,7 @@ sidebar_label: Overview
 description: Enterprise memory layer for applications and AI agents with semantic search, namespaces, and compliance
 ---
 
-**LanOnasis Memory Suite** provides a unified, enterprise-grade memory layer for applications and AI agents. It enables semantic search, persistent storage, topic organization, and full audit trails with compliance built-in (PCI-DSS, GDPR, SOX, HIPAA).
+**LanOnasis Memory Suite** provides a unified, enterprise-grade memory layer for applications and AI agents. It enables semantic search, persistent storage, topic organization, and full audit trails.
 
 ## Platform Overview
 
@@ -122,15 +122,15 @@ Access memories through your preferred interface:
 | **MCP Tools**      | AI agent context, automated reasoning          | `memory.search(query)` via Claude/GPT   |
 | **Webhooks**       | Real-time event streaming                      | Receive updates on create/update/delete |
 
-### 5. Enterprise Compliance
+### 5. Security and Data Controls
 
-Built-in compliance features for regulated industries:
+Controls that support compliance reviews:
 
 - **Encryption**: AES-256-GCM for data at rest and in transit
 - **Access Control**: Role-based access control (RBAC) per namespace
-- **Audit Logging**: Immutable logs of all operations (PCI-DSS, SOX, HIPAA)
+- **Audit Logging**: Immutable logs of all operations
 - **Data Retention**: Automatic TTL and retention policy enforcement
-- **GDPR**: Right to deletion, consent tracking, data export
+- **Data rights**: Deletion, consent tracking, data export
 - **Consent Management**: Mark sensitive memories as requiring explicit consent
 
 ---
@@ -322,12 +322,10 @@ const results = await Promise.all([
 - **Authorization**: RBAC per namespace; can delegate to external identity provider
 - **Scope Management**: Granular API key scopes (memory:read, memory:write, etc.)
 
-### Compliance Certifications
+### Compliance Documentation
 
-- ✅ **PCI-DSS 3.2.1**: For payment card data
-- ✅ **GDPR**: With DPA and data processing agreements
-- ✅ **SOX**: Audit logging for financial controls
-- ✅ **HIPAA**: For health information (PHI)
+No certification or audit report has been published for Memory Suite. For vendor reviews, contact
+compliance@lanonasis.com.
 
 **Golden Contract v0.1**: All operations follow the Golden Contract v0.1 standards for credential rotation, token freshness, and audit compliance.
 
@@ -424,13 +422,12 @@ Team: Product Design
 - **[Authentication Guide](../auth/central-auth-gateway.md)** – OAuth 2.0 flows and credential management
 - **[MCP Integration](../mcp/overview.md)** – AI agent integration with Model Context Protocol
 - **[Operations Guide](../ops/operating-platform.md)** – Self-hosted setup and operations
-- **[Security & Compliance](../security/privacy-implementation.md)** – Encryption, RBAC, audit logging, certifications
+- **[Security & Compliance](../security/privacy-implementation.md)** – Encryption, RBAC, audit logging
 
 ---
 
 ## Support
 
-- **GitHub Issues**: [Report bugs](https://github.com/lanonasis/memory-suite/issues)
-- **Discussions**: [Community Q&A](https://github.com/lanonasis/memory-suite/discussions)
+- **GitHub Issues**: [Report bugs](https://github.com/lanonasis/lanonasis-maas/issues)
 - **Email**: [support@lanonasis.com](mailto:support@lanonasis.com)
-- **Slack Community**: [Join the community](https://community.lanonasis.com/slack)
+- **Discord**: [Join the community](https://discord.gg/lanonasis)

@@ -16,7 +16,7 @@
 | Uptime / latency / scale numbers (99.9%, 99.99%, 10M+, 50+, <50ms, <100ms, <200ms, <500ms) | **Documented-goal only** | Only `roadmap/` pages or pages carrying the roadmap marker; never as live claims |
 | `sandbox-api.lanonasis.com`, `status.lanonasis.com`, `support.lanonasis.com`, `trust.lanonasis.com` | **FAIL-until-evidenced** (deny) | Nowhere until DNS + live probe pass |
 | KYC / wallets / payments / transfers / unified-services | **Must-remove from published pages** | Only `unified-services/` (currently `draft: true` quarantine) and future `roadmap/` pages |
-| WebSocket (`wss://mcp.lanonasis.com/ws`) | **FAIL-until-evidenced** (deny) | Nowhere until a live `ws` endpoint probe succeeds |
+| WebSocket (`wss://mcp.lanonasis.com/ws`) | **ALLOW** since 2026-12-12 | URL global; term on MCP transport pages (live probe) |
 | SSE (`mcp.lanonasis.com/sse`) | **ALLOW** | Global — real implementation verified |
 | Core service hostnames (`api`, `mcp`, `auth`, `dashboard`, `docs`) | **ALLOW** | Global — DNS + live health verified |
 
@@ -59,6 +59,7 @@ No term is left undecided. Every ALLOW carries evidence below. Every FAIL is fai
   - `apps/onasis-core/docs/supabase-api/DIRECT_API_ROUTES.md` documents payment functions (`stripe`, `paystack`, `flutterwave`, `paypal-payment`, `sayswitch-transfer`, `payments-gateway`, …) — **none of these directories exist** under `apps/onasis-core/supabase/functions/` (verified by directory listing). The doc is phantom surface; the functions are not deployed in this tree.
   - `docs/unified-services/*` is already quarantined with `draft: true` frontmatter — that quarantine is correct and is the **only** place these terms may live until a real backend exists. Implementation must keep it draft / move under `docs/roadmap/`; never surface in published nav.
 - **WebSocket: FAIL-until-evidenced (deny).** `apps/mcp-core/src/index.ts:113,189,266,283-286,3153-3156` implements a `ws` server but it is **opt-in** (`ENABLE_WEBSOCKET === 'true'` / `--websocket` / `--all`); `index.ts:1467` advertises `wss://mcp.lanonasis.com/ws` in the server-info capability list, but no live `wss` probe was possible today and the current docs correctly say "Protocols: SSE and HTTP" (`docs/mcp/production-server.md:12`). Deny `wss://mcp.lanonasis.com` and any "WebSocket transport" claim until infra confirms the endpoint is enabled in production.
+- **Update 2026-12-12, MCP WebSocket: reopen condition met.** `wss://mcp.lanonasis.com/ws` accepted an upgrade (HTTP 101) and answered an MCP `initialize`. The URL is now allowed globally, and the term is allowed on pages that describe MCP transports. WebSocket claims for any other service stay denied: the analytics stream returns 404 and the published `@lanonasis/memory-client` has no WebSocket client.
 - **SSE: ALLOW (global).** `apps/mcp-core/src/index.ts:2876-2975` implements the standard MCP SSE transport (`GET /sse`, `POST /message?sessionId=`); `mcp.lanonasis.com` is live and healthy; `docs/mcp/tools.md:22` and `docs/mcp/production-server.md:12` document SSE. Evidence: `apps/mcp-core/src/index.ts:2876` + live `https://mcp.lanonasis.com/health` 200.
 
 ## Decision 6 — Roadmap marker policy
@@ -109,6 +110,7 @@ No term is left undecided. Every ALLOW carries evidence below. Every FAIL is fai
 | support.lanonasis.com | deny | DoH NXDOMAIN 2026-08-12 |
 | trust.lanonasis.com | deny | DoH NXDOMAIN 2026-08-12 |
 | wallets/payments/kyc/transfers | must-remove (published) | no routes in auth-gateway or mcp-core; phantom DIRECT_API_ROUTES.md; draft:true quarantine |
-| WebSocket transport | deny | mcp-core ws is opt-in (`ENABLE_WEBSOCKET`), no live wss probe; docs say SSE+HTTP |
+| WebSocket transport (MCP) | allow since 2026-12-12 | live `wss://mcp.lanonasis.com/ws` probe: HTTP 101 + MCP `initialize` |
+| WebSocket (any other service) | deny | analytics stream 404; no WebSocket in published memory-client |
 | SSE | allow | `apps/mcp-core/src/index.ts:2876`; live mcp health 200 |
 | api/mcp/auth/dashboard/docs.lanonasis.com | allow | DNS resolves; live health 200 (api, mcp) |

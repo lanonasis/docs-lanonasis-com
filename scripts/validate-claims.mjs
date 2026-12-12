@@ -116,6 +116,15 @@ function isRoadmapFrontmatter(frontmatter) {
   return frontmatter.draft === true && /(roadmap|planned|upcoming)/i.test(haystack);
 }
 
+// Substring match that must begin at a word boundary, so "appi" does not match
+// inside "mapping". The end is left open to keep catching plurals ("WebSockets").
+function startsWord(text, term) {
+  for (let at = text.indexOf(term); at !== -1; at = text.indexOf(term, at + 1)) {
+    if (at === 0 || !/[a-z0-9]/.test(text[at - 1]) || !/[a-z0-9]/.test(term[0])) return true;
+  }
+  return false;
+}
+
 function hasGoalContext(context) {
   return /\b(goal|target)\b/i.test(context);
 }
@@ -165,7 +174,7 @@ for (const file of files) {
   for (const term of terms) {
     for (let i = 0; i < prose.length; i++) {
       const low = prose[i].toLowerCase();
-      if (low.includes(term)) {
+      if (startsWord(low, term)) {
         const context = prose.slice(Math.max(0, i - 1), Math.min(prose.length, i + 2)).join(' ');
         if (isAllowed(term, relPath, frontmatter, context)) continue;
         failures++;

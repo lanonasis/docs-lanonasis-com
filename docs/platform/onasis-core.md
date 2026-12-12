@@ -17,7 +17,7 @@ Onasis-CORE enables the "Three-System Architecture" by acting as the secure prox
 - **Vendor Privacy**: Hide vendor identity from clients.
 - **Client Anonymity**: Obscure client details from vendors.
 - **Service Orchestration**: Unified routing across 30+ monorepo services.
-- **Compliance**: Automated GDPR, HIPAA, and SOX data masking.
+- **Data masking**: Automated masking of personal and sensitive data.
 
 ### The Privacy Mesh Pattern
 
@@ -75,7 +75,7 @@ The platform now utilizes a **Unified Router** (`unified-router.cjs`) to manage 
 
 ### Deployment Architecture
 - **Serverless**: Netlify Functions for low-latency edge routing.
-- **Edge**: Regional deployments for GDPR compliance.
+- **Edge**: Regional deployments.
 - **Audit**: Immutable event logs stored in the `control_room` schema.
 
 ---

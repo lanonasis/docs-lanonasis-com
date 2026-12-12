@@ -8,16 +8,16 @@ Get started with the LanOnasis Python SDK in minutes. This guide will walk you t
 
 ## Installation
 
+:::note Coming soon
+The Python SDK is not yet published to PyPI. The commands below show the planned install path. Until
+then, use the [REST API](../../memory/rest-api.md).
+:::
+
 Install the LanOnasis Python SDK using pip:
 
 ```bash
+# Coming soon
 pip install lanonasis-python
-```
-
-For development or if you need the latest features:
-
-```bash
-pip install git+https://github.com/lanonasis/lanonasis-python.git
 ```
 
 ## Authentication

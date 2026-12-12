@@ -8,7 +8,7 @@ Use the REST API to integrate Memory Suite with any HTTP-capable client.
 
 ## Base URL
 
-`https://api.lanonasis.com/api/v1/memories/`
+`https://api.lanonasis.com/api/v1/memories`
 
 ## Typical operations
 

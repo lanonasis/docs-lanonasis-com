@@ -359,7 +359,7 @@ Examples:
 ### For Claude (via Cline or Direct Integration)
 
 ```bash
-# Install MCP Lanonasis
+# Coming soon: this package is not yet published to npm
 npm install @lanonasis/mcp-lanonasis
 
 # Configure Claude settings
@@ -399,8 +399,9 @@ npm install @lanonasis/mcp-lanonasis
 ### Local Development
 
 ```bash
-# Clone repository
-git clone https://github.com/lanonasis/mcp-lanonasis.git
+# Clone the repository (requires LanOnasis team access)
+# Ask mcp@lanonasis.com for the repository URL
+git clone <mcp-lanonasis-repo-url> mcp-lanonasis
 cd mcp-lanonasis
 
 # Install dependencies
@@ -608,9 +609,8 @@ Claude: Let me search for recent Q2 memories with fewer results.
 
 ## Support & Resources
 
-- **GitHub**: [lanonasis/mcp-lanonasis](https://github.com/lanonasis/mcp-lanonasis)
 - **MCP Spec**: [modelcontextprotocol.io](https://modelcontextprotocol.io/)
-- **Issues**: [Report bugs](https://github.com/lanonasis/mcp-lanonasis/issues)
+- **Issues**: [Report bugs](https://github.com/lanonasis/lanonasis-maas/issues)
 - **Email**: [mcp@lanonasis.com](mailto:mcp@lanonasis.com)
 
 ---

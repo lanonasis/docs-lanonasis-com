@@ -33,16 +33,12 @@ v-secure is a comprehensive security service that provides enterprise-grade secr
 
 ### 📝 Immutable Audit Logs
 - **HMAC-Signed Logs** - Tamper-proof audit trails
-- **Compliance Ready** - Meet regulatory requirements
+- **Review Ready** - Structured records for compliance reviews
 - **Real-time Monitoring** - Track all security events
 - **Export Capabilities** - Download audit logs for compliance reviews
 
-### ✅ Compliance & Standards
-- **SOC 2 Type II** - Enterprise security controls
-- **ISO 27001** - Information security management
-- **GDPR Compliant** - EU data protection standards
-- **PCI DSS** - Payment card industry standards
-- **HIPAA Ready** - Healthcare data protection
+### ✅ Compliance Documentation
+- **On request** - Contact compliance@lanonasis.com. No certification has been published for v-secure
 
 ## Why v-secure?
 
@@ -66,6 +62,7 @@ Get started with v-secure in minutes:
 
 ```bash
 # Install the v-secure CLI
+# Coming soon: this package is not yet published
 npm install -g @lanonasis/v-secure-cli
 
 # Authenticate
@@ -116,7 +113,7 @@ Automatically rotate customer API keys without service interruption, maintaining
 Control which AI tools can access sensitive data through the MCP integration with approval workflows.
 
 ### Compliance Automation
-Meet SOC 2, ISO 27001, and other compliance requirements with automated audit trails and access controls.
+Support internal compliance reviews with automated audit trails and access controls.
 
 ## Security Model
 
@@ -165,8 +162,7 @@ v-secure implements a defense-in-depth security model:
 Need help? We're here for you:
 
 - **Documentation** - Comprehensive guides and API reference
-- **Support Portal** - [support.lanonasis.com](https://support.lanonasis.com)
-- **Status Page** - [status.lanonasis.com](https://status.lanonasis.com)
+- **Email** - support@lanonasis.com
 - **Community** - Join our developer community
 
 ---

@@ -8,34 +8,10 @@ Install and configure the LanOnasis CLI tool for command-line memory management 
 
 ## Installation
 
-### Using npm (Recommended)
+### Using npm
 
 ```bash
 npm install -g @lanonasis/cli
-```
-
-### Using pip
-
-```bash
-pip install lanonasis-cli
-```
-
-### Using Homebrew (macOS)
-
-```bash
-brew install lanonasis/tap/lanonasis-cli
-```
-
-### Using curl (Linux/macOS)
-
-```bash
-curl -sSL https://install.lanonasis.com/cli | bash
-```
-
-### Using PowerShell (Windows)
-
-```powershell
-Invoke-WebRequest -Uri "https://install.lanonasis.com/cli.ps1" -UseBasicParsing | Invoke-Expression
 ```
 
 ## Verify Installation
@@ -287,12 +263,6 @@ Update to the latest version:
 ```bash
 # Using npm
 npm update -g @lanonasis/cli
-
-# Using pip
-pip install --upgrade lanonasis-cli
-
-# Using Homebrew
-brew upgrade lanonasis-cli
 ```
 
 ## Uninstalling
@@ -302,12 +272,6 @@ Remove the CLI:
 ```bash
 # Using npm
 npm uninstall -g @lanonasis/cli
-
-# Using pip
-pip uninstall lanonasis-cli
-
-# Using Homebrew
-brew uninstall lanonasis-cli
 
 # Remove configuration
 rm -rf ~/.lanonasis

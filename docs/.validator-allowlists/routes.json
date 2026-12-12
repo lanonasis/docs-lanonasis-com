@@ -1,5 +1,34 @@
 {
   "schema_version": 1,
-  "description": "Allowlist for validate:route-reachability \u2014 routes intentionally not built or known stubs. Empty by default; add a route URL with a reason when a sidebar entry is intentionally not-yet-built.",
-  "urls": []
+  "description": "Allowlist for validate:route-reachability — routes intentionally not built or known stubs. Empty by default; add a route URL with a reason when a sidebar entry is intentionally not-yet-built.",
+  "urls": [
+    {
+      "url": "/unified-services/authentication",
+      "reason": "draft: true quarantine (CLAIMS-DECISION Decision 5); drafts are not built in production"
+    },
+    {
+      "url": "/unified-services/kyc",
+      "reason": "draft: true quarantine (CLAIMS-DECISION Decision 5); drafts are not built in production"
+    },
+    {
+      "url": "/unified-services/overview",
+      "reason": "draft: true quarantine (CLAIMS-DECISION Decision 5); drafts are not built in production"
+    },
+    {
+      "url": "/unified-services/payments",
+      "reason": "draft: true quarantine (CLAIMS-DECISION Decision 5); drafts are not built in production"
+    },
+    {
+      "url": "/unified-services/transfers",
+      "reason": "draft: true quarantine (CLAIMS-DECISION Decision 5); drafts are not built in production"
+    },
+    {
+      "url": "/unified-services/wallets",
+      "reason": "draft: true quarantine (CLAIMS-DECISION Decision 5); drafts are not built in production"
+    },
+    {
+      "url": "/unified-services/webhooks",
+      "reason": "draft: true quarantine (CLAIMS-DECISION Decision 5); drafts are not built in production"
+    }
+  ]
 }

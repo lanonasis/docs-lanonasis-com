@@ -28,7 +28,7 @@ Enterprise-grade security infrastructure for managing secrets, API keys, and cre
 
 ## Compliance
 
-- [Compliance Overview](./compliance/overview) - SOC 2, ISO 27001, GDPR, and PCI DSS posture
+- [Compliance Overview](./compliance/overview) - Security controls and how to request documentation
 
 ## Examples
 

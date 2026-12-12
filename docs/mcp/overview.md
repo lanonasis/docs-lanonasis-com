@@ -27,7 +27,7 @@ The Model Context Protocol is a standardized protocol for AI assistants to inter
 **Protocols Available:**
 - **SSE**: `https://mcp.lanonasis.com/sse` - Server-Sent Events for real-time streaming
 - **WebSocket**: `wss://mcp.lanonasis.com/ws` - WebSocket for bidirectional communication
-- **HTTP REST**: `https://mcp.lanonasis.com/api/v1/mcp/*` - REST API endpoints
+- **HTTP**: `POST https://mcp.lanonasis.com/api/v1/mcp` - JSON-RPC over HTTP
 - **Stdio**: For local development and CLI integration
 
 ## Quick Start

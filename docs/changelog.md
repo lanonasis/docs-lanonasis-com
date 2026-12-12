@@ -189,7 +189,7 @@ All notable changes to the LanOnasis platform will be documented here.
 **Available Transports:**
 - **SSE**: `https://mcp.lanonasis.com/sse` - Server-Sent Events
 - **WebSocket**: `wss://mcp.lanonasis.com/ws` - Bidirectional communication
-- **HTTP REST**: `https://mcp.lanonasis.com/api/v1/mcp/*` - REST API
+- **HTTP**: `POST https://mcp.lanonasis.com/api/v1/mcp` - JSON-RPC over HTTP
 - **Stdio**: Local development and CLI integration
 
 #### New MCP Tools
@@ -335,7 +335,7 @@ All notable changes to the LanOnasis platform will be documented here.
 ## [1.2.0] - 2024-01-15
 
 ### 🚀 Added
-- **Streaming API**: Real-time memory retrieval with WebSocket support
+- **Streaming API**: Real-time memory retrieval
 - **Hybrid Search**: Combined semantic and keyword search for improved accuracy
 - **Analytics Dashboard**: Usage metrics and insights for monitoring
 - **OAuth 2.0 Support**: Enterprise SSO integration for secure authentication
@@ -353,7 +353,7 @@ All notable changes to the LanOnasis platform will be documented here.
 - Memory duplication issue in batch operations
 - Rate limiting edge cases for concurrent requests
 - Metadata filtering with complex nested objects
-- WebSocket connection stability in streaming API
+- Connection stability in streaming API
 - Token counting accuracy for large documents
 
 ### 🔒 Security
@@ -401,9 +401,6 @@ All notable changes to the LanOnasis platform will be documented here.
 
 ### Key Features
 - 768-dimension embeddings for semantic search
-- Sub-100ms search latency
-- 99.9% uptime SLA for Pro and Enterprise
-- GDPR compliant data handling
 - Multi-region deployment
 
 ---

@@ -18,11 +18,16 @@ Before you begin, ensure you have:
 
 ## Step 1: Installation
 
+:::note Coming soon
+The v-secure CLI and SDKs are not yet published. The commands below show the planned install path and will not work today.
+:::
+
 ### CLI Installation
 
 Install the v-secure CLI globally:
 
 ```bash
+# Coming soon
 npm install -g @lanonasis/v-secure-cli
 ```
 
@@ -37,13 +42,13 @@ vsecure --version
 For programmatic access, install the SDK:
 
 ```bash
-# For Node.js/TypeScript projects
+# Coming soon: for Node.js/TypeScript projects
 npm install @lanonasis/v-secure-sdk
 
-# For Python projects
+# Coming soon: for Python projects
 pip install lanonasis-vsecure
 
-# For Go projects
+# Coming soon: for Go projects
 go get github.com/lanonasis/vsecure-go
 ```
 
@@ -377,8 +382,7 @@ Required scopes for basic operations:
 
 - **Documentation** - [v-secure docs](https://docs.lanonasis.com/v-secure)
 - **API Reference** - [API documentation](./api/overview)
-- **Support** - [support.lanonasis.com](https://support.lanonasis.com)
-- **Status** - [status.lanonasis.com](https://status.lanonasis.com)
+- **Support** - support@lanonasis.com
 
 ## What's Next?
 

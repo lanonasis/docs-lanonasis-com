@@ -75,7 +75,7 @@ control-room/
 ### Technology Stack
 
 - **Frontend**: Next.js 15 with React 19
-- **Real-Time**: WebSocket for live updates
+- **Real-Time**: Streaming live updates
 - **Charts**: Recharts or Chart.js for visualizations
 - **UI Components**: brand-kit integration
 - **Authentication**: OAuth 2.0 with role-based access
@@ -243,8 +243,9 @@ Team Channel: #operations
 ### Local Development
 
 ```bash
-# Clone repository
-git clone https://github.com/lanonasis/control-room.git
+# Clone the repository (private: requires LanOnasis team access)
+# Ask ops@lanonasis.com for the repository URL
+git clone <control-room-repo-url> control-room
 cd control-room
 
 # Install dependencies
@@ -371,7 +372,7 @@ Body:
 ```
 1. Operations manager opens Control Room
 2. Navigates to Compliance section
-3. Selects compliance standard (PCI-DSS, HIPAA)
+3. Selects a report type
 4. Chooses date range (monthly)
 5. Clicks "Generate Report"
 6. Report shows:
@@ -388,14 +389,8 @@ Body:
 
 ### Issue: Real-time metrics not updating
 
-**Solution**: Check WebSocket connection
-
-```bash
-# Check WebSocket connectivity
-curl -i -N -H "Connection: Upgrade" \
-  -H "Upgrade: websocket" \
-  wss://ws.lanonasis.com/metrics
-```
+**Solution**: Reload the dashboard and confirm your session is still signed in. If metrics stay
+stale, contact ops@lanonasis.com.
 
 ### Issue: Slow dashboard loading
 
@@ -418,8 +413,6 @@ NEXT_PUBLIC_CACHE_TTL=300  # 5 minutes
 
 ## Support & Resources
 
-- **GitHub**: [lanonasis/control-room](https://github.com/lanonasis/control-room)
-- **Issues**: [Report bugs](https://github.com/lanonasis/control-room/issues)
 - **Email**: [ops@lanonasis.com](mailto:ops@lanonasis.com)
 
 ---

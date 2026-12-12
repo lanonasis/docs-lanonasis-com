@@ -35,7 +35,6 @@ A specialized interface for managing AI agents:
 The dashboard includes pre-built modules for the platform's industry-specific services:
 - **Bank Statements**: Analyze and categorize financial data.
 - **Fraud Monitoring**: Real-time alerting for suspicious transaction patterns.
-- **Verification**: Manage KYC and identity verification workflows.
 
 ---
 

@@ -256,19 +256,25 @@ Monitor and visualize your memory ecosystem with built-in UI components.
 
 ### Installation
 
+:::note Coming soon
+`@lanonasis/mcp-core` is not yet published to npm. To use it today, connect to the hosted server at
+`https://mcp.lanonasis.com`.
+:::
+
 ```bash
-# Install from npm
+# Coming soon
 npm install @lanonasis/mcp-core
 
-# Or using Bun
+# Coming soon, using Bun
 bun add @lanonasis/mcp-core
 ```
 
 ### Local Development
 
 ```bash
-# Clone repository
-git clone https://github.com/lanonasis/mcp-core.git
+# Clone the repository (private: requires LanOnasis team access)
+# Ask support@lanonasis.com for the repository URL
+git clone <mcp-core-repo-url> mcp-core
 cd mcp-core
 
 # Install dependencies
@@ -596,9 +602,7 @@ for await (const chunk of stream) {
 
 ## Support & Resources
 
-- **GitHub**: [lanonasis/mcp-core](https://github.com/lanonasis/mcp-core)
-- **Issues**: [Report bugs](https://github.com/lanonasis/mcp-core/issues)
-- **Discussions**: [Q&A and feature requests](https://github.com/lanonasis/mcp-core/discussions)
+- **Issues**: [Report bugs](https://github.com/lanonasis/lanonasis-maas/issues)
 - **Email**: [support@lanonasis.com](mailto:support@lanonasis.com)
 
 ---

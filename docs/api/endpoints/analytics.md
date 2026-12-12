@@ -235,20 +235,6 @@ print(analytics.summary)
 | `30d` | Last 30 days | 1 day |
 | `90d` | Last 90 days | 1 week |
 
-## Real-time Monitoring
-
-For real-time analytics, use the WebSocket endpoint:
-
-> **Note:** The WebSocket endpoint for real-time analytics uses `/api/v1/analytics/stream` to clearly distinguish analytics streaming from other types of streams (such as `/api/v1/stream`). This is intentional to maintain clarity and separation of concerns within the API structure.
-```javascript
-const ws = new WebSocket('wss://api.lanonasis.com/api/v1/analytics/stream');
-
-ws.onmessage = (event) => {
-  const analytics = JSON.parse(event.data);
-  console.log('Real-time metrics:', analytics);
-};
-```
-
 ## Best Practices
 
 1. **Regular Monitoring**: Set up automated monitoring for key metrics

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Allowlist for validate:external-urls \u2014 known-flaky or temporarily-down URLs. 403 from www.npmjs.com is a bot-block (the package IS published; registry API returns 200); these are flaky, not dead. Localhost/*.local/example.com placeholders are skipped by the validator's placeholder filter.",
+  "description": "Allowlist for validate:external-urls — known-flaky or temporarily-down URLs. 403 from www.npmjs.com is a bot-block (the package IS published; registry API returns 200); these are flaky, not dead. Localhost/*.local/example.com placeholders are skipped by the validator's placeholder filter. API endpoints that reject a plain GET (POST-only, authenticated, or a base path) are listed with what they return.",
   "urls": [
     {
       "url": "https://www.npmjs.com/package/@lanonasis/memory-sdk-standalone",
@@ -33,6 +33,70 @@
     {
       "url": "https://www.npmjs.com/package/@lanonasis/repl-cli",
       "reason": "npmjs 403 bot-block; package published"
+    },
+    {
+      "url": "https://mcp.lanonasis.com/api/v1/mcp",
+      "reason": "POST-only JSON-RPC endpoint; POST returns 200 (verified 2026-12-12)"
+    },
+    {
+      "url": "https://mcp.lanonasis.com/sse",
+      "reason": "open event stream, so a probe never completes; GET returns 200 text/event-stream (verified 2026-12-12)"
+    },
+    {
+      "url": "https://auth.lanonasis.com",
+      "reason": "API host with no root page; /health returns 200 (verified 2026-12-12)"
+    },
+    {
+      "url": "https://auth.lanonasis.com/v1/",
+      "reason": "API base path, not a page"
+    },
+    {
+      "url": "https://auth.lanonasis.com/oauth/authorize",
+      "reason": "needs OAuth parameters; returns 400 without them (verified 2026-12-12)"
+    },
+    {
+      "url": "https://auth.lanonasis.com/oauth/token",
+      "reason": "POST-only; POST without a grant returns 400 (verified 2026-12-12)"
+    },
+    {
+      "url": "https://auth.lanonasis.com/v1/auth/verify",
+      "reason": "POST-only; POST without credentials returns 401 (verified 2026-12-12)"
+    },
+    {
+      "url": "https://auth.lanonasis.com/v1/auth/verify-token",
+      "reason": "POST-only; POST without a token returns 400 (verified 2026-12-12)"
+    },
+    {
+      "url": "https://auth.lanonasis.com/v1/auth/resolve",
+      "reason": "requires credentials; returns 401 without them (verified 2026-12-12)"
+    },
+    {
+      "url": "https://api.lanonasis.com/v1",
+      "reason": "API base path, not a page"
+    },
+    {
+      "url": "https://api.lanonasis.com/v1/auth/",
+      "reason": "API base path, not a page"
+    },
+    {
+      "url": "https://api.lanonasis.com/api/v1",
+      "reason": "API base path, not a page"
+    },
+    {
+      "url": "https://api.lanonasis.com/api/v1/",
+      "reason": "API base path, not a page"
+    },
+    {
+      "url": "https://api.lanonasis.com/api/v1/memories",
+      "reason": "requires credentials; returns 401 without them (verified 2026-12-12)"
+    },
+    {
+      "url": "https://api.lanonasis.com/api/v1/oauth/*",
+      "reason": "route pattern, not a URL; /oauth/authorize under it returns 400 without parameters (verified 2026-12-12)"
+    },
+    {
+      "url": "https://instagram.com/LanOnasis",
+      "reason": "Instagram rate-limits automated requests (429)"
     }
   ]
 }

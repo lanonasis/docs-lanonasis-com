@@ -1,11 +1,14 @@
 ---
-title: GDPR
-sidebar_label: GDPR
-description: How the LanOnasis v-secure platform supports GDPR compliance requirements.
+title: EU Data Protection
+sidebar_label: EU Data Protection
+description: "EU data protection: current status for v-secure."
 ---
 
-## GDPR
+## EU Data Protection
 
-This page tracks the GDPR compliance surface for `v-secure`.
+This page tracks EU data protection for `v-secure`.
 
-For the current controls summary, start with [Compliance Overview](/v-secure/compliance/overview).
+No certification, attestation or audit report has been published for v-secure. If you need
+compliance documentation for a vendor review, contact compliance@lanonasis.com.
+
+For the controls v-secure is designed around, see the [Compliance Overview](/v-secure/compliance/overview).

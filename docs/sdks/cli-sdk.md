@@ -435,6 +435,6 @@ For detailed platform API coverage, see [API Overview](/api/overview)
 
 For issues and questions:
 
-- GitHub: [lanonasis/cli-sdk](https://github.com/lanonasis/cli-sdk)
+- GitHub: [Report an issue](https://github.com/lanonasis/lanonasis-maas/issues)
 - Discord: [Join our community](https://discord.gg/lanonasis)
 - Email: support@lanonasis.com

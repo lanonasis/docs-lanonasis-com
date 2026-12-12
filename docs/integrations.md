@@ -31,7 +31,7 @@ The [MCP server](./mcp/overview.md) is the primary integration surface. It provi
 
 - **SSE** — `https://mcp.lanonasis.com/sse`
 - **WebSocket** — `wss://mcp.lanonasis.com/ws`
-- **HTTP REST** — `https://mcp.lanonasis.com/api/v1/mcp/*`
+- **HTTP** — `POST https://mcp.lanonasis.com/api/v1/mcp` (JSON-RPC)
 - **Stdio** — local development and CLI integration
 
 See the [MCP Overview](./mcp/overview.md) for the full tool reference, and the [Production Server](./mcp/production-server.md) guide for deployment details.
