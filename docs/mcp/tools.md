@@ -187,6 +187,23 @@ Update an existing memory. Use the UUID returned by create_memory or list_memori
 | `mode` | string | No | `replace`, `append` | replace (default) overwrites content; append adds content under the existing text and leaves the other fields as they are |
 | `forget_history` | boolean | No | — | Delete every saved version of this memory after the update, for example after removing a leaked secret. Can be sent alone. Not allowed with mode append. |
 
+**If the history purge fails**: `forget_history` runs after the update is saved. If the saved
+versions cannot be deleted, the call returns an error containing `history_purge_failed`. Any other
+changes in the same call are already saved and are not rolled back.
+
+To finish the purge, retry with `forget_history` alone. Do not resend the other fields:
+
+```json
+{ "id": "<memory-id>", "forget_history": true }
+```
+
+Until a retry succeeds, older saved versions may still hold the previous text. Recognised credential
+formats are stored there as `[REDACTED]`. Other secrets, such as a plain password or a bearer token
+in an unrecognised format, are kept as written. See
+[Saved versions](../api/endpoints/memory.md#saved-versions).
+
+With `mode` set to `append`, `content` is required and must not be blank.
+
 ## Intelligence Tools
 
 ### intelligence_analyze_patterns
