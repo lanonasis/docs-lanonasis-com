@@ -148,7 +148,9 @@ let failures = 0;
 const files = walk(TARGET);
 for (const file of files) {
   const relPath = relative(REPO_ROOT, file);
-  const content = readFileSync(file, 'utf8');
+  // Markdown files may be checked out with CRLF on Windows; normalize before
+  // parsing frontmatter so roadmap-scoped claims keep the same behavior.
+  const content = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const frontmatter = parseFrontmatter(content);
   const lines = content.split('\n');
   // Mask fenced code blocks (``` … ```) so mocks/payloads don't false-positive.

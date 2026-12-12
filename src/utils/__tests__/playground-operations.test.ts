@@ -18,10 +18,10 @@ describe("extractOperations", () => {
   const spec = loadSpec();
   const operations = extractOperations(spec);
 
-  test("returns exactly the 39 real operations in memory-api.json", () => {
-    // 34 path keys, 5 of which carry two HTTP methods.
+  test("returns exactly the 42 real operations in memory-api.json", () => {
+    // The method-routed /memories/{id} path adds PUT, PATCH, and DELETE.
     expect(Object.keys(spec.paths)).toHaveLength(34);
-    expect(operations).toHaveLength(39);
+    expect(operations).toHaveLength(42);
   });
 
   test("only emits whitelisted HTTP methods", () => {
