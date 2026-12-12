@@ -348,8 +348,9 @@ To finish the purge, retry with \`forget_history\` alone. Do not resend the othe
 { "id": "<memory-id>", "forget_history": true }
 \`\`\`
 
-Until a retry succeeds, older saved versions may still hold the previous text. Common credential
-formats are stored there as \`[REDACTED]\`, but other secrets, such as a plain password, are not. See
+Until a retry succeeds, older saved versions may still hold the previous text. Recognised credential
+formats are stored there as \`[REDACTED]\`. Other secrets, such as a plain password or a bearer token
+in an unrecognised format, are kept as written. See
 [Saved versions](../api/endpoints/memory.md#saved-versions).
 
 With \`mode\` set to \`append\`, \`content\` is required and must not be blank.`,
