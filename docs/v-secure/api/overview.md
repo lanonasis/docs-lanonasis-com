@@ -267,9 +267,8 @@ curl https://api.lanonasis.com/v1/security/secrets?tags=production \
 
 ## Support
 
-- **API Status**: [status.lanonasis.com](https://status.lanonasis.com)
 - **Documentation**: [docs.lanonasis.com/v-secure](https://docs.lanonasis.com/v-secure)
-- **Support**: [support.lanonasis.com](https://support.lanonasis.com)
+- **Support**: support@lanonasis.com
 
 ## Next Steps
 

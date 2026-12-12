@@ -8,11 +8,16 @@ The official TypeScript SDK `@lanonasis/memory-sdk` offers a typed interface to 
 
 ## Install
 
+:::note Coming soon
+`@lanonasis/memory-sdk` is not yet published to npm. Use the published
+[`@lanonasis/memory-client`](../api/memory-client.md) today.
+:::
+
 Use your workspace's package manager (Bun recommended).
 
 ```bash
 bun add @lanonasis/memory-sdk
-# or
+# or (coming soon)
 npm install @lanonasis/memory-sdk
 # or
 yarn add @lanonasis/memory-sdk

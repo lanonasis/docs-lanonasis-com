@@ -8,8 +8,8 @@ description: LanOnasis support channels, status resources, and how to get help.
 
 ## 🎯 Quick Links
 
-- **Status Page**: [status.LanOnasis.local](http://status.LanOnasis.local)
-- **API Status**: Real-time monitoring available
+- **API health**: `https://api.lanonasis.com/health`
+- **Email**: support@lanonasis.com
 - **Community Discord**: [Join our Discord](https://discord.gg/LanOnasis)
 
 ## 📚 Documentation Resources
@@ -125,9 +125,7 @@ lan-onasis delete --id memory-id --confirm
 ## 📖 Additional Resources
 
 - [Video Tutorials](https://youtube.com/@LanOnasis)
-- [Blog](https://blog.LanOnasis.local)
 - [Case Studies](/use-cases/personal-knowledge)
-- [Roadmap](https://github.com/LanOnasis/roadmap)
 
 ## 🔍 Debugging Tips
 
@@ -164,27 +162,20 @@ client = MemoryClient(
 ## 🏥 Health Check Endpoints
 
 ```bash
-# Check API health
-curl http://api.LanOnasis.local/health
+# API
+curl https://api.lanonasis.com/health
 
-# Check search service
-curl http://api.LanOnasis.local/health/search
+# MCP server
+curl https://mcp.lanonasis.com/health
 
-# Check embeddings service
-curl http://api.LanOnasis.local/health/embeddings
+# Auth gateway
+curl https://auth.lanonasis.com/health
 ```
 
-## 📊 Service Level Agreement (SLA)
+## 📊 Service Levels
 
-### Uptime Guarantees
-- **Free Tier**: Best effort
-- **Pro Tier**: 99.9% uptime
-- **Enterprise**: 99.99% uptime with custom SLA
-
-### Performance Targets
-- **Search Latency**: < 100ms p95
-- **Upsert Latency**: < 200ms p95
-- **Embedding Generation**: < 500ms p95
+No public service level agreement has been published. For availability or performance commitments,
+contact support@lanonasis.com.
 
 ## 🔐 Security Concerns
 

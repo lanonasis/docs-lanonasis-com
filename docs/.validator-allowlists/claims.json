@@ -101,13 +101,13 @@
     },
     {
       "term": "wss://mcp.lanonasis.com",
-      "where": "roadmap/.*",
-      "evidence": "FAIL-until-evidenced: ws opt-in (ENABLE_WEBSOCKET) in mcp-core/src/index.ts:266; no live wss probe. Do not advertise until infra confirms."
+      "where": "global",
+      "evidence": "Live probe 2026-12-12: wss://mcp.lanonasis.com/ws upgrades (HTTP 101) and answers an MCP initialize. Meets the Decision 5 reopen condition."
     },
     {
       "term": "WebSocket",
-      "where": "mcp/.*|roadmap/.*",
-      "evidence": "mcp-core has opt-in ws implementation (src/index.ts:113,266,3153) but production docs say 'SSE and HTTP' (production-server.md:12). Allow transport mention in mcp pages only as SSE+HTTP; deny WebSocket as live transport claim."
+      "where": "^docs/(mcp/|roadmap/|cli/reference|integrations|platform/(mcp-core|architecture)|getting-started/whats-new-2026-q1|changelog)",
+      "evidence": "MCP transport only: live at wss://mcp.lanonasis.com/ws (probe 2026-12-12). Still denied elsewhere: wss://api.lanonasis.com/api/v1/analytics/stream returns 404 and @lanonasis/memory-client ships no WebSocket client."
     },
     {
       "term": "KYC",
@@ -196,7 +196,6 @@
     "status.LanOnasis.local",
     "blog.lanonasis.local",
     "api.LanOnasis.local",
-    "wss://mcp.lanonasis.com/ws",
     "WebSocket transport",
     "SOC 2 Type II certification",
     "v1/wallets",

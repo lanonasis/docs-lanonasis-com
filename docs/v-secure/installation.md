@@ -8,9 +8,13 @@ description: Detailed installation guide for v-secure CLI and SDKs
 
 This guide covers detailed installation instructions for v-secure CLI, SDKs, and various integration options.
 
+:::note Coming soon
+The v-secure CLI and SDKs are not yet published. The commands below show the planned install path and will not work today.
+:::
+
 ## CLI Installation
 
-### Node.js/npm (Recommended)
+### Node.js/npm (Coming soon)
 
 ```bash
 npm install -g @lanonasis/v-secure-cli
@@ -40,7 +44,7 @@ vsecure --help
 
 ## SDK Installation
 
-### TypeScript/Node.js
+### TypeScript/Node.js (Coming soon)
 
 ```bash
 npm install @lanonasis/v-secure-sdk
@@ -55,7 +59,7 @@ const client = new VSecureClient({
 });
 ```
 
-### Python
+### Python (Coming soon)
 
 ```bash
 pip install lanonasis-vsecure
@@ -70,7 +74,7 @@ client = VSecureClient(
 )
 ```
 
-### Go
+### Go (Coming soon)
 
 ```bash
 go get github.com/lanonasis/vsecure-go

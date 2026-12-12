@@ -443,12 +443,11 @@ const decrypted = security.decrypt(encrypted, 'user_456'); // Wrong context!
 - **Package**: `@lanonasis/security-sdk`
 - **Version**: 1.0.5
 - **License**: MIT
-- **Repository**: [GitHub](https://github.com/lanonasis/security-sdk)
 - **NPM**: [npmjs.com](https://www.npmjs.com/package/@lanonasis/security-sdk)
 
 ## 💡 Support
 
 - **Documentation**: [docs.lanonasis.com/sdks/security-sdk](https://docs.lanonasis.com/sdks/security-sdk)
-- **Issues**: [GitHub Issues](https://github.com/lanonasis/security-sdk/issues)
+- **Issues**: [GitHub Issues](https://github.com/lanonasis/lanonasis-maas/issues)
 - **Email**: security@lanonasis.com
 - **Discord**: [Join our community](https://discord.gg/lanonasis)

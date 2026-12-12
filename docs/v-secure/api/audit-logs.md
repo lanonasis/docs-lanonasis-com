@@ -316,7 +316,7 @@ POST /v1/security/audit-logs/reports
 
 ```json
 {
-  "type": "soc2",
+  "type": "access-control",
   "period": {
     "start": "2024-01-01",
     "end": "2024-03-31"
@@ -327,10 +327,7 @@ POST /v1/security/audit-logs/reports
 
 ### Report Types
 
-- `soc2` - SOC 2 Type II compliance report
-- `iso27001` - ISO 27001 compliance report
-- `gdpr` - GDPR access log report
-- `pci-dss` - PCI DSS access control report
+- `access-control` - Access control report
 - `custom` - Custom report with filters
 
 ### Response
@@ -338,7 +335,7 @@ POST /v1/security/audit-logs/reports
 ```json
 {
   "reportId": "rep_abc123xyz",
-  "type": "soc2",
+  "type": "access-control",
   "period": {
     "start": "2024-01-01T00:00:00Z",
     "end": "2024-03-31T23:59:59Z"

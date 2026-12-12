@@ -481,6 +481,6 @@ try {
 
 For issues and questions:
 
-- GitHub: [lanonasis/oauth-client](https://github.com/lanonasis/oauth-client)
+- GitHub: [Report an issue](https://github.com/lanonasis/lanonasis-maas/issues)
 - Discord: [Join our community](https://discord.gg/lanonasis)
 - Email: support@lanonasis.com

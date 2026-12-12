@@ -51,12 +51,6 @@ export LANONASIS_API_KEY="lano_prod_your_key_here"
 export LANONASIS_BASE_URL="https://api.lanonasis.com"
 ```
 
-### Sandbox
-```bash
-export LANONASIS_API_KEY="lano_test_your_key_here"
-export LANONASIS_BASE_URL="https://sandbox-api.lanonasis.com"
-```
-
 ## Create API Key
 
 Generate a new API key programmatically.
@@ -361,25 +355,14 @@ const isValid = verifyWebhookSignature(
 
 ## Testing Authentication
 
-### Sandbox Environment
-- Use test API keys (prefix: `lano_test_`)
-- No charges apply to sandbox usage
-- Data is reset weekly
-- Rate limits are more relaxed
+There is no separate sandbox environment. Test against the production API with a key you can revoke.
 
-### Authentication Flow Testing
 ```bash
-# 1. Test basic authentication
-curl -X GET https://sandbox-api.lanonasis.com/api/v1/auth/test \
-  -H "X-API-Key: lano_test_your_key_here"
+# 1. Valid key: expect 200
+curl "https://api.lanonasis.com/api/v1/memories?limit=1" \
+  -H "X-API-Key: lano_your_key_here"
 
-# 2. Test permissions
-curl -X POST https://sandbox-api.lanonasis.com/api/v1/memories \
-  -H "X-API-Key: lano_test_your_key_here" \
-  -H "Content-Type: application/json" \
-  -d '{"title": "Test", "content": "Testing authentication"}'
-
-# 3. Test invalid key handling
-curl -X GET https://sandbox-api.lanonasis.com/api/v1/memories \
+# 2. Invalid key: expect 401
+curl "https://api.lanonasis.com/api/v1/memories?limit=1" \
   -H "X-API-Key: invalid_key_123"
 ```

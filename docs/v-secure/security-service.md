@@ -18,7 +18,7 @@ The Security Service (`apps/onasis-core/services/security`) provides:
 - **Audit Logging**: Comprehensive, tamper-proof audit trails
 - **Access Control**: Role-based access control (RBAC) and fine-grained permissions
 - **Encryption**: AES-256-GCM encryption with key rotation support
-- **Compliance**: Built-in compliance features for SOC 2, ISO 27001, GDPR
+- **Compliance support**: Audit records and access controls that support compliance reviews
 
 ## Architecture
 
@@ -212,15 +212,6 @@ const requestId = await apiKeyService.createMCPAccessRequest({
 
 ### NIST Cybersecurity Framework
 - ✅ Identify, Protect, Detect, Respond, Recover
-
-### SOC 2 Type II
-- ✅ Security, Availability, Processing Integrity, Confidentiality, Privacy
-
-### ISO 27001:2022
-- ✅ Access control, Cryptographic controls, Audit logging, Data encryption
-
-### GDPR Compliance
-- ✅ Security of processing, Records of processing, Right to erasure
 
 ## Best Practices
 

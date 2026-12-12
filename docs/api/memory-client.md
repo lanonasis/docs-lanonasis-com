@@ -361,27 +361,6 @@ const unsubscribe = memory.onMemoryUpdate((update) => {
 unsubscribe();
 ```
 
-### WebSocket Support
-
-```typescript
-// Real-time collaboration
-const ws = memory.connectWebSocket({
-  namespace: 'project-alpha',
-  onMessage: (message) => {
-    console.log('Real-time update:', message);
-  },
-  onError: (error) => {
-    console.error('WebSocket error:', error);
-  }
-});
-
-// Send message
-ws.send({ type: 'sync', data: { memoryId: 'uuid' } });
-
-// Close connection
-ws.close();
-```
-
 ## 🎯 Memory Types
 
 ### Context Memories
@@ -766,13 +745,12 @@ const memory = new MemoryClient({
 - **Package**: `@lanonasis/memory-client`
 - **Version**: Latest
 - **License**: MIT
-- **Repository**: [GitHub](https://github.com/lanonasis/memory-sdk)
 - **NPM**: [npmjs.com](https://www.npmjs.com/package/@lanonasis/memory-client)
 
 ## 💡 Support
 
 - **Documentation**: [docs.lanonasis.com](https://docs.lanonasis.com)
-- **API Reference**: [api.lanonasis.com/docs](https://api.lanonasis.com/docs)
-- **GitHub Issues**: [github.com/lanonasis/memory-sdk/issues](https://github.com/lanonasis/memory-sdk/issues)
+- **API Reference**: [API overview](./overview.md)
+- **GitHub Issues**: [lanonasis/lanonasis-maas](https://github.com/lanonasis/lanonasis-maas/issues)
 - **Email**: support@lanonasis.com
 - **Discord**: [Join Community](https://discord.gg/lanonasis)

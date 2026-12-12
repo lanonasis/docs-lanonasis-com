@@ -10,6 +10,10 @@ Common patterns and examples for using v-secure in your applications.
 
 ## Installation
 
+:::note Coming soon
+The v-secure SDK is not yet published. The commands below show the planned install path and will not work today.
+:::
+
 ```bash
 npm install @lanonasis/v-secure-sdk
 ```

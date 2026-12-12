@@ -65,7 +65,7 @@ Get instant notifications for all events:
 ### Sandbox Environment
 Test your integration without real money:
 - **Production**: `https://api.lanonasis.com/v1`
-- **Sandbox**: `https://sandbox.lanonasis.com/v1`
+- **Sandbox**: not available yet
 
 ## Quick Example
 

@@ -24,7 +24,7 @@ Vortex Secure provides five specialized SDKs to enforce security at every layer 
 Low-level primitives for high-performance hashing (argon2/scrypt), encryption (AES-256-GCM), and cryptographic validation.
 
 ### 2. Privacy SDK (`@lanonasis/privacy-sdk`)
-Utilities for GDPR/CCPA compliance, including PII detection, automated data masking, and "Right to Erasure" workflows.
+Privacy utilities, including PII detection, automated data masking, and "Right to Erasure" workflows.
 
 ### 3. Security Shield (`@lanonasis/security-shield`)
 A specialized library for Edge Functions (Vercel/Netlify) that provides WAF-like protection and request signing.
@@ -44,7 +44,7 @@ The **Vortex Console** is the administrative heart of the platform, built with *
 **Key Features**:
 - **Real-time Access Monitor**: Visualize every secret access attempt across the monorepo.
 - **Key Rotation Orchestrator**: Schedule and monitor rotation workflows for Stripe, AWS, and Supabase keys.
-- **Compliance Dashboard**: One-click generation of PCI-DSS and SOC2-ready audit reports.
+- **Compliance Dashboard**: Generation of access and audit reports.
 
 ---
 

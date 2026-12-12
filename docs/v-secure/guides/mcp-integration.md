@@ -19,7 +19,11 @@ The Model Context Protocol (MCP) enables AI tools like Claude to securely access
 
 ## Setup
 
-### Install MCP Server
+### Install MCP Server (Coming soon)
+
+:::note Not yet published
+The v-secure MCP server package is not yet published. The commands below show the planned install path and will not work today.
+:::
 
 ```bash
 npm install -g @lanonasis/mcp-server-vsecure

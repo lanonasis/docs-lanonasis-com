@@ -13,7 +13,7 @@ Complete API reference for the LanOnasis TypeScript SDK.
 > **Status:** `@lanonasis/sdk` is in active development and has **not been published** to npm yet.
 > The published MaaS client is `@lanonasis/memory-client` ([v2.2.1](https://www.npmjs.com/package/@lanonasis/memory-client)).
 
-### From npm (once published)
+### From npm (coming soon)
 
 ```bash
 npm install @lanonasis/sdk
@@ -21,24 +21,6 @@ npm install @lanonasis/sdk
 yarn add @lanonasis/sdk
 # or
 pnpm add @lanonasis/sdk
-```
-
-### Alpha / pre-release (current)
-
-Install directly from the monorepo:
-
-```bash
-npm install github:lanonasis/lanonasis-maas#packages/lanonasis-sdk
-```
-
-Or pin the workspace dependency in your project's `package.json`:
-
-```json
-{
-  "dependencies": {
-    "@lanonasis/sdk": "github:lanonasis/lanonasis-maas#packages/lanonasis-sdk"
-  }
-}
 ```
 
 ### Using the published MaaS client instead
@@ -502,29 +484,6 @@ async function searchAllResults(query: string): Promise<SearchResult[]> {
 
   return allResults;
 }
-```
-
-### Real-time Updates with WebSockets
-
-```typescript
-import { LanOnasisWebSocket } from '@lanonasis/sdk';
-
-const ws = new LanOnasisWebSocket({
-  apiKey: process.env.LANONASIS_API_KEY!
-});
-
-// Subscribe to new memories
-ws.subscribe('memories:created', (memory: Memory) => {
-  console.log('New memory created:', memory.title);
-});
-
-// Subscribe to search updates
-ws.subscribe('search:update', (update: SearchUpdate) => {
-  console.log('Search index updated for memory:', update.memory_id);
-});
-
-// Connect
-await ws.connect();
 ```
 
 ## Middleware and Plugins

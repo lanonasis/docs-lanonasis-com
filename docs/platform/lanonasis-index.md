@@ -88,7 +88,7 @@ Browse all LanOnasis services with rich metadata:
 │ Unified memory layer for apps & agents│
 │ ├─ Semantic Search                    │
 │ ├─ Multi-Interface (REST/CLI/SDK/MCP) │
-│ └─ Enterprise Compliance (PCI/GDPR)   │
+│ └─ Enterprise Security Controls       │
 │                                        │
 │ Status: ✅ Operational                │
 │ Latency: 50-200ms p50/p99            │
@@ -228,8 +228,8 @@ LanOnasis Services Status
 ### Local Development
 
 ```bash
-# Clone repository
-git clone https://github.com/lanonasis/lanonasis-index.git
+# Clone the repository (private: requires LanOnasis team access)
+git clone <lanonasis-index-repo-url> lanonasis-index
 cd lanonasis-index
 
 # Install dependencies
@@ -270,7 +270,6 @@ NEXT_PUBLIC_API_BASE_URL="https://api.lanonasis.com"
 NEXT_PUBLIC_SANDBOX_API_URL="https://sandbox.lanonasis.com"
 
 # Service Status
-NEXT_PUBLIC_STATUS_PAGE_URL="https://status.lanonasis.com"
 NEXT_PUBLIC_STATUS_CHECK_INTERVAL=60000  # Check every 60 seconds
 
 # Analytics
@@ -479,24 +478,6 @@ Response:
 }
 ```
 
-### Get Real-Time Status
-
-```bash
-GET https://status.lanonasis.com/api/status
-
-Response:
-{
-  "services": [
-    {
-      "id": "memory-suite",
-      "status": "operational",
-      "latency": 45,
-      "lastIncident": "2025-12-15T14:30:00Z"
-    }
-  ]
-}
-```
-
 ---
 
 ## Performance & SEO
@@ -548,15 +529,12 @@ bun run build
 - **[Memory Suite Documentation](../memory/overview.md)**
 - **[Onasis-CORE Platform](./onasis-core.md)**
 - **[v-secure Security](./v-secure.md)**
-- **[Public Status Page](https://status.lanonasis.com)**
 
 ---
 
 ## Support & Resources
 
-- **GitHub**: [lanonasis/lanonasis-index](https://github.com/lanonasis/lanonasis-index)
 - **Website**: [lanonasis.com](https://lanonasis.com)
-- **Issues**: [Report bugs](https://github.com/lanonasis/lanonasis-index/issues)
 - **Email**: [support@lanonasis.com](mailto:support@lanonasis.com)
 
 ---

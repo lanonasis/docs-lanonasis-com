@@ -12,7 +12,7 @@ description: "prefer_cache is implemented in intelligence-analyze-patterns but m
 
 ## Summary
 
-`prefer_cache` is implemented and used by the `intelligence-analyze-patterns` Edge Function but is **absent from the `AnalyzePatternsRequest` schema** in the Onasis-CORE OpenAPI contract. This mismatch was raised during the review of [Onasis-CORE #54](https://github.com/thefixer3x/Onasis-CORE/pull/54) and remains a known source-contract gap.
+`prefer_cache` is implemented and used by the `intelligence-analyze-patterns` Edge Function but is **absent from the `AnalyzePatternsRequest` schema** in the Onasis-CORE OpenAPI contract. This mismatch was raised during the review of Onasis-CORE #54 (private repository) and remains a known source-contract gap.
 
 ## Evidence
 

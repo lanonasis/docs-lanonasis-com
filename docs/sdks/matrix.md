@@ -22,7 +22,7 @@ This matrix is derived from the current publishable package manifests and source
 
 ## Verified TypeScript / JavaScript surfaces
 
-| Capability | [memory-client](https://www.npmjs.com/package/@lanonasis/memory-client) · [manifest](https://github.com/thefixer3x/lan-onasis-monorepo/tree/main/apps/lanonasis-maas/packages/memory-client/package.json) | [memory-sdk-standalone](https://www.npmjs.com/package/@lanonasis/memory-sdk-standalone) · [manifest](https://github.com/thefixer3x/lan-onasis-monorepo/tree/main/apps/lanonasis-maas/packages/memory-sdk/package.json) | [ai-sdk](https://www.npmjs.com/package/@lanonasis/ai-sdk) · [manifest](https://github.com/thefixer3x/lan-onasis-monorepo/tree/main/packages/ai-sdk/package.json) | [security-sdk](https://www.npmjs.com/package/@lanonasis/security-sdk) · [manifest](https://github.com/thefixer3x/lan-onasis-monorepo/tree/main/packages/security-sdk/package.json) | [oauth-client](https://www.npmjs.com/package/@lanonasis/oauth-client) · [manifest](https://github.com/thefixer3x/lan-onasis-monorepo/tree/main/packages/oauth-client/package.json) | [cli](https://www.npmjs.com/package/@lanonasis/cli) · [manifest](https://github.com/thefixer3x/lan-onasis-monorepo/tree/main/apps/lanonasis-maas/cli/package.json) | [mem-intel-sdk](https://www.npmjs.com/package/@lanonasis/mem-intel-sdk) · [manifest](https://github.com/thefixer3x/lan-onasis-monorepo/tree/main/packages/memory-intelligence-engine/mem-intelligence-sdk/package.json) |
+| Capability | [memory-client](https://www.npmjs.com/package/@lanonasis/memory-client) | [memory-sdk-standalone](https://www.npmjs.com/package/@lanonasis/memory-sdk-standalone) | [ai-sdk](https://www.npmjs.com/package/@lanonasis/ai-sdk) | [security-sdk](https://www.npmjs.com/package/@lanonasis/security-sdk) | [oauth-client](https://www.npmjs.com/package/@lanonasis/oauth-client) | [cli](https://www.npmjs.com/package/@lanonasis/cli) | [mem-intel-sdk](https://www.npmjs.com/package/@lanonasis/mem-intel-sdk) |
 |---|---|---|---|---|---|---|---|
 | Memory CRUD | ✅ verified | ✅ verified | ❌ absent | ❌ absent | ❌ absent | ✅ verified | ❌ absent |
 | Semantic search | ✅ verified | ✅ verified | ⚠️ embed-only | ❌ absent | ❌ absent | ✅ verified | ❌ absent |
@@ -35,7 +35,7 @@ This matrix is derived from the current publishable package manifests and source
 
 ## Platform & planned surfaces
 
-| Capability | curl / REST · [REST docs](../memory/rest-api.md) | MCP · [tools](../mcp/tools.md) | memory-sdk · [manifest](https://github.com/thefixer3x/lan-onasis-monorepo/tree/main/packages/memory-sdk/package.json) | api-client · [docs page](./api-client.md) | cli-sdk · [docs page](./cli-sdk.md) | Python SDK · [docs page](./python.md) | Go SDK · [docs page](./go.md) |
+| Capability | curl / REST · [REST docs](../memory/rest-api.md) | MCP · [tools](../mcp/tools.md) | memory-sdk | api-client · [docs page](./api-client.md) | cli-sdk · [docs page](./cli-sdk.md) | Python SDK · [docs page](./python.md) | Go SDK · [docs page](./go.md) |
 |---|---|---|---|---|---|---|---|
 | Memory CRUD | ✅ verified | ✅ verified | ⏳ planned | ❌ absent | ❌ absent | ⏳ planned | ⏳ planned |
 | Semantic search | ✅ verified | ✅ verified | ⏳ planned | ❌ absent | ❌ absent | ⏳ planned | ⏳ planned |

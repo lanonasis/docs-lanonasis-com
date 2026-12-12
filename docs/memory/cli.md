@@ -467,7 +467,7 @@ lanonasis memory create \
 
 ### Scenario 3: Compliance Auditing
 
-Maintain audit trails of important decisions (fulfills SOX/GDPR requirements):
+Maintain audit trails of important decisions:
 
 ```bash
 lanonasis memory create \
@@ -582,7 +582,6 @@ lanonasis memory search --query "test" --log-level debug --verbose
 
 ## Support & Feedback
 
-- **Bug Reports**: [GitHub Issues](https://github.com/lanonasis/cli/issues)
-- **Feature Requests**: [GitHub Discussions](https://github.com/lanonasis/cli/discussions)
+- **Bug Reports and Feature Requests**: [GitHub Issues](https://github.com/lanonasis/lanonasis-maas/issues)
 - **Security Concerns**: [security@lanonasis.com](mailto:security@lanonasis.com)
 - **Community Chat**: [Discord](https://discord.gg/lanonasis)

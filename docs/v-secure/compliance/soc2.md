@@ -1,11 +1,14 @@
 ---
-title: SOC 2
-sidebar_label: SOC 2
-description: How the LanOnasis v-secure platform supports SOC 2 compliance requirements.
+title: Service Organization Controls
+sidebar_label: Service Organization Controls
+description: "Service organization controls: current status for v-secure."
 ---
 
-## SOC 2
+## Service Organization Controls
 
-This page tracks the SOC 2 compliance surface for `v-secure`.
+This page tracks service organization controls for `v-secure`.
 
-For the current controls summary, start with [Compliance Overview](/v-secure/compliance/overview).
+No certification, attestation or audit report has been published for v-secure. If you need
+compliance documentation for a vendor review, contact compliance@lanonasis.com.
+
+For the controls v-secure is designed around, see the [Compliance Overview](/v-secure/compliance/overview).
