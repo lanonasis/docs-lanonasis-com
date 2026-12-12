@@ -229,6 +229,7 @@ LanOnasis Services Status
 
 ```bash
 # Clone the repository (private: requires LanOnasis team access)
+# Ask support@lanonasis.com for the repository URL
 git clone <lanonasis-index-repo-url> lanonasis-index
 cd lanonasis-index
 

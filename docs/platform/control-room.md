@@ -244,6 +244,7 @@ Team Channel: #operations
 
 ```bash
 # Clone the repository (private: requires LanOnasis team access)
+# Ask ops@lanonasis.com for the repository URL
 git clone <control-room-repo-url> control-room
 cd control-room
 

@@ -110,6 +110,11 @@
       "evidence": "MCP transport only: live at wss://mcp.lanonasis.com/ws (probe 2026-12-12). Still denied elsewhere: wss://api.lanonasis.com/api/v1/analytics/stream returns 404 and @lanonasis/memory-client ships no WebSocket client."
     },
     {
+      "term": "WebSocket transport",
+      "where": "^docs/(mcp/|roadmap/|cli/reference|integrations|platform/(mcp-core|architecture)|getting-started/whats-new-2026-q1|changelog)",
+      "evidence": "MCP transport only: live at wss://mcp.lanonasis.com/ws (probe 2026-12-12). Still denied elsewhere: wss://api.lanonasis.com/api/v1/analytics/stream returns 404 and @lanonasis/memory-client ships no WebSocket client."
+    },
+    {
       "term": "KYC",
       "where": "unified-services/.*|roadmap/.*",
       "evidence": "No /v1/kyc route in auth-gateway or mcp-core (MIRA F15). unified-services/* is draft:true quarantine."

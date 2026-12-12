@@ -8,7 +8,7 @@ description: LanOnasis support channels, status resources, and how to get help.
 
 ## 🎯 Quick Links
 
-- **API health**: `https://api.lanonasis.com/health`
+- **API health**: [api.lanonasis.com/health](https://api.lanonasis.com/health)
 - **Email**: support@lanonasis.com
 - **Community Discord**: [Join our Discord](https://discord.gg/LanOnasis)
 

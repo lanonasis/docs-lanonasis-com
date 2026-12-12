@@ -88,7 +88,7 @@ Schedule automatic compliance reports:
 ```typescript
 await client.compliance.configureReporting({
   schedule: 'monthly',
-  reports: ['access-control'],
+  reports: ['custom'],
   recipients: ['compliance@example.com']
 });
 ```

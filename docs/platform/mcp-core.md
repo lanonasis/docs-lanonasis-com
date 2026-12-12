@@ -265,7 +265,7 @@ Monitor and visualize your memory ecosystem with built-in UI components.
 # Coming soon
 npm install @lanonasis/mcp-core
 
-# Or using Bun
+# Coming soon, using Bun
 bun add @lanonasis/mcp-core
 ```
 
@@ -273,6 +273,7 @@ bun add @lanonasis/mcp-core
 
 ```bash
 # Clone the repository (private: requires LanOnasis team access)
+# Ask support@lanonasis.com for the repository URL
 git clone <mcp-core-repo-url> mcp-core
 cd mcp-core
 

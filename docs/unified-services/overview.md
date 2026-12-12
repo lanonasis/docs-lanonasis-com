@@ -62,8 +62,8 @@ Get instant notifications for all events:
 - `wallet.credited` / `wallet.debited`
 - `kyc.verified` / `kyc.failed`
 
-### Sandbox Environment
-Test your integration without real money:
+### Environments
+No sandbox is available yet. Do not test with the production URL, because it may move real money:
 - **Production**: `https://api.lanonasis.com/v1`
 - **Sandbox**: not available yet
 

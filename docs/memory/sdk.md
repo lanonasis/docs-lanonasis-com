@@ -16,8 +16,9 @@ The official TypeScript SDK `@lanonasis/memory-sdk` offers a typed interface to 
 Use your workspace's package manager (Bun recommended).
 
 ```bash
+# Coming soon: not yet published
 bun add @lanonasis/memory-sdk
-# or (coming soon)
+# or
 npm install @lanonasis/memory-sdk
 # or
 yarn add @lanonasis/memory-sdk

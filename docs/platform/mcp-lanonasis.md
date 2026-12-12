@@ -400,6 +400,7 @@ npm install @lanonasis/mcp-lanonasis
 
 ```bash
 # Clone the repository (requires LanOnasis team access)
+# Ask mcp@lanonasis.com for the repository URL
 git clone <mcp-lanonasis-repo-url> mcp-lanonasis
 cd mcp-lanonasis
 

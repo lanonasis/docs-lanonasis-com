@@ -316,7 +316,7 @@ POST /v1/security/audit-logs/reports
 
 ```json
 {
-  "type": "access-control",
+  "type": "custom",
   "period": {
     "start": "2024-01-01",
     "end": "2024-03-31"
@@ -327,7 +327,6 @@ POST /v1/security/audit-logs/reports
 
 ### Report Types
 
-- `access-control` - Access control report
 - `custom` - Custom report with filters
 
 ### Response
@@ -335,7 +334,7 @@ POST /v1/security/audit-logs/reports
 ```json
 {
   "reportId": "rep_abc123xyz",
-  "type": "access-control",
+  "type": "custom",
   "period": {
     "start": "2024-01-01T00:00:00Z",
     "end": "2024-03-31T23:59:59Z"
