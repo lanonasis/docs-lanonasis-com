@@ -7,7 +7,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderDoc } from '../generate-mcp-tools-doc.mjs';
+import { normalizeDocForParity, renderDoc } from '../generate-mcp-tools-doc.mjs';
 
 const tool = (name, description) => ({ name, description, inputProperties: [] });
 
@@ -26,4 +26,10 @@ test('a description ending in ? or ! is left alone', () => {
   const doc = renderDoc([tool('memory_ask_profile', 'Ask the profile a question?')]);
   assert.ok(doc.includes('Ask the profile a question?\n'));
   assert.ok(!doc.includes('question?.'));
+});
+
+test('MCP reference parity normalizes CRLF and the generated date footer', () => {
+  const lf = '### search_memories\n\nSearch memories.\n\n<!-- Generated 2026-12-12 from 40 registered tools. -->\n';
+  const crlf = lf.replace(/\n/g, '\r\n');
+  assert.equal(normalizeDocForParity(crlf), normalizeDocForParity(lf));
 });

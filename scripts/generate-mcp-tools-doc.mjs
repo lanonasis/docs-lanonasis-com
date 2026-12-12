@@ -423,6 +423,12 @@ function renderDoc(tools) {
   return out;
 }
 
+export function normalizeDocForParity(value) {
+  return value
+    .replace(/\r\n/g, '\n')
+    .replace(/<!-- Generated \d{4}-\d{2}-\d{2} from \d+ registered tools\. -->\n/, '');
+}
+
 function main() {
   if (!existsSync(MCP_SRC)) {
     if (CHECK_MODE && existsSync(SNAPSHOT)) {
@@ -465,11 +471,9 @@ function main() {
       process.exit(1);
     }
     const existing = readFileSync(TOOLS_DOC, 'utf8');
-    // Strip the date-bearing generation footer before comparing — otherwise
-    // the check fails on any day after the file was last generated, even when
-    // the source registry hasn't changed.
-    const normalize = (s) => s.replace(/<!-- Generated \d{4}-\d{2}-\d{2} from \d+ registered tools\. -->\n/, '');
-    if (normalize(existing) !== normalize(doc)) {
+    // Normalize CRLF checkouts and strip the date-bearing footer before
+    // comparing so parity depends on content, not platform or generation day.
+    if (normalizeDocForParity(existing) !== normalizeDocForParity(doc)) {
       console.error(`❌ MCP tools doc is out of sync with source registry (${tools.length} tools).`);
       console.error(`   Run: node scripts/generate-mcp-tools-doc.mjs`);
       process.exit(1);
