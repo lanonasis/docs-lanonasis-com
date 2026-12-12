@@ -334,6 +334,27 @@ function groupTools(tools) {
   return groups.filter((g) => g.items.length > 0 || g.label === 'Platform Tools');
 }
 
+// Behaviour the registry schema cannot express. Rendered after the parameter
+// table so it survives regeneration. Keep each note in step with the handler in
+// mcp-core/src/tools/memory-tool.ts.
+const TOOL_NOTES = {
+  update_memory: `**If the history purge fails**: \`forget_history\` runs after the update is saved. If the saved
+versions cannot be deleted, the call returns an error containing \`history_purge_failed\`. Any other
+changes in the same call are already saved and are not rolled back.
+
+To finish the purge, retry with \`forget_history\` alone. Do not resend the other fields:
+
+\`\`\`json
+{ "id": "<memory-id>", "forget_history": true }
+\`\`\`
+
+Until a retry succeeds, older saved versions may still hold the previous text. Common credential
+formats are stored there as \`[REDACTED]\`, but other secrets, such as a plain password, are not. See
+[Saved versions](../api/endpoints/memory.md#saved-versions).
+
+With \`mode\` set to \`append\`, \`content\` is required and must not be blank.`,
+};
+
 // Registry descriptions are mixed: some end in a period, some do not.
 function withTerminalPunctuation(text) {
   const trimmed = String(text).trimEnd();
@@ -388,6 +409,7 @@ function renderDoc(tools) {
       } else {
         out += '**Parameters**: none.\n\n';
       }
+      if (TOOL_NOTES[t.name]) out += `${TOOL_NOTES[t.name]}\n\n`;
     }
   }
 
